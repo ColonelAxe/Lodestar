@@ -22,6 +22,19 @@ class CfgVehicles {
         displayName="TOC / Synced Equipment Setup";function="SICS_fnc_moduleTOCRoom";
         class ModuleDescription {description="Sync one SynapseOS Command Workstation and up to four display surfaces. This builds a room without object variable names. Configure its side and screen selection here, then open the TOC Manager app or interact with the workstation to control each screen independently.";};
     };
+    // Zeus has no synchronisation, so each side has its own ready-made module.
+    class ATLAS_ZeusRoomWest: Module_F {
+        scope=1;scopeCurator=2;displayName="TOC / Link room (BLUFOR)";category="ATLAS_Modules";
+        function="SICS_fnc_zeusSetup";functionPriority=5;isGlobal=1;isTriggerActivated=0;
+        atlasZeusMode="ROOM";atlasZeusSide=1;
+    };
+    class ATLAS_ZeusRoomEast: ATLAS_ZeusRoomWest {displayName="TOC / Link room (OPFOR)";atlasZeusSide=0;};
+    class ATLAS_ZeusRoomIndependent: ATLAS_ZeusRoomWest {displayName="TOC / Link room (Independent)";atlasZeusSide=2;};
+    class ATLAS_ZeusRoomCivilian: ATLAS_ZeusRoomWest {displayName="TOC / Link room (Civilian)";atlasZeusSide=3;};
+    class ATLAS_ZeusCameraWest: ATLAS_ZeusRoomWest {displayName="ISR / Assign IP camera (BLUFOR)";atlasZeusMode="CAMERA";};
+    class ATLAS_ZeusCameraEast: ATLAS_ZeusCameraWest {displayName="ISR / Assign IP camera (OPFOR)";atlasZeusSide=0;};
+    class ATLAS_ZeusCameraIndependent: ATLAS_ZeusCameraWest {displayName="ISR / Assign IP camera (Independent)";atlasZeusSide=2;};
+    class ATLAS_ZeusCameraCivilian: ATLAS_ZeusCameraWest {displayName="ISR / Assign IP camera (Civilian)";atlasZeusSide=3;};
     class ATLAS_ModuleIPCamera: Module_F {
         scope=2;scopeCurator=0;displayName="ISR / IP Camera";category="ATLAS_Modules";
         function="SICS_fnc_moduleIPCamera";functionPriority=4;isGlobal=0;isTriggerActivated=0;

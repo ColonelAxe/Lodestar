@@ -1,4 +1,4 @@
-# Independent SynapseOS rebuild — 0.13.0 beta 1
+# Independent SynapseOS rebuild — 0.13.0 beta 2
 
 ## Scope and provenance
 
@@ -43,3 +43,10 @@ Original model auto-registration waits for mission runtime; it does not initiali
 ## Reproduction
 
 Run tools/create-toc-models.ps1 to regenerate geometry, tools/verify-toc-models.ps1 to parse and validate it, HEMTT to compile, then the signed packaging workflow. Keep one current upload folder and one previous-package backup.
+
+## Beta 2 audit corrections
+
+- The six beta 1 models used forward as height, outward normals and reversed screen UVs, so they would lie on their backs, inside out, with mirrored pictures. The generator and models now follow the MLOD convention found in working open-source models. `verify-toc-models.ps1` checks base height, face direction and mirroring. Appearance in Arma is still unverified.
+- `fn_open.sqf` and `VALIDATION.md` were damaged in the repository from commit 1f4f705 onward; the intact local copies are restored. Packaging refuses text sources that are not valid UTF-8.
+- Build with `tools/build-beta.ps1`.
+- Not run: any Arma client or server test of beta 2, including the new Zeus and sensor cases in `tests/runtime`.

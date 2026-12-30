@@ -1,11 +1,17 @@
-param([string]$Version = '0.13.0-beta.1',[string]$BuildRoot = '',[string]$SourceCommit = '')
+param([string]$Version = '0.13.0-beta.2',[string]$BuildRoot = '',[string]$SourceCommit = '')
 $ErrorActionPreference = 'Stop'
 
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $config = Get-Content -LiteralPath (Join-Path $root 'addons/core/config.cpp') -Raw
-if ($Version -notmatch '^\d+\.\d+\.\d+-beta\.\d+$') { throw 'Use a version like 0.13.0-beta.1.' }
+if ($Version -notmatch '^\d+\.\d+\.\d+-beta\.\d+$') { throw 'Use a version like 0.13.0-beta.2.' }
 if ($config -notmatch ('versionStr\s*=\s*"' + [regex]::Escape($Version) + '"')) { throw 'Requested version does not match the addon config.' }
 
+# Refuse damaged text sources: a corrupted script can still leave a loadable but broken package.
+$strict = New-Object Text.UTF8Encoding($false,$true)
+Get-ChildItem -LiteralPath (Join-Path $root 'addons') -Recurse -File | Where-Object {$_.Extension -in '.sqf','.hpp','.cpp','.cfg'} | ForEach-Object {
+    $source = $_.FullName
+    try { [void]$strict.GetString([IO.File]::ReadAllBytes($source)) } catch { throw "Damaged source file: $source" }
+}
 if ($BuildRoot -eq '') {$BuildRoot = Join-Path $root '.hemttout/build'}
 $buildRoot = [IO.Path]::GetFullPath($BuildRoot)
 $pbo = Join-Path $buildRoot 'addons/sics_core.pbo'

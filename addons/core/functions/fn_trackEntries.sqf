@@ -1,4 +1,8 @@
 // Convert server-authorised SynapseOS snapshots to a shared UI roster shape.
+// Every visible map calls this each frame, so the roster is rebuilt at most four times a second.
+private _side=side group player;
+private _cache=missionNamespace getVariable ["ATLAS_trackCache",[-1,sideUnknown,[]]];
+if (diag_tickTime<(_cache select 0) && {(_cache select 1)==_side}) exitWith {(_cache select 2) select {!isNull (_x select 0) && {alive (_x select 0)}}};
 private _entries=[];
 private _tracks=missionNamespace getVariable ["ATLAS_networkTracks",createHashMap];
 {
@@ -19,4 +23,5 @@ private _tracks=missionNamespace getVariable ["ATLAS_networkTracks",createHashMa
 if (["showAI",false] call SICS_fnc_policy) then {
     {private _unit=_x;if (alive _unit && {!isPlayer _unit} && {side group _unit==side group player} && {_entries findIf {(_x select 0)==_unit}<0}) then {_entries pushBack [_unit,"\A3\ui_f\data\map\vehicleicons\iconMan_ca.paa","",format ["%1 / %2 [AI]",groupId group _unit,name _unit]]}} forEach allUnits;
 };
-_entries
+ATLAS_trackCache=[diag_tickTime+0.25,_side,_entries];
++_entries

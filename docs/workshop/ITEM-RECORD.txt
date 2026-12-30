@@ -10,4 +10,3 @@ Current prepared source: 82597ee90b4cef2babb149db06f394fdb47d9057
 Current package dependency target: Arma 3 + CBA_A3; ACE optional; no cTab
 Published description still lists cTab as required and Operations as available; correct after a successful update.
 Client visual and multiplayer acceptance: pending
-

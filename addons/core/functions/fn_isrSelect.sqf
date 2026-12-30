@@ -18,10 +18,9 @@ ATLAS_streamHandle=[_source,_kind,_generation] spawn {
     waitUntil {
         sleep 0.05;
         if (isNull _source || {!alive _source} || {_generation!=ATLAS_streamGeneration} || {isNull findDisplay 87000} || {SICS_osApp!="ATLAS"} || {SICS_tab!="ISR"}) exitWith {true};
-        private _position=if (_kind=="HELMET") then {ASLToAGL eyePos _source} else {if (_kind=="IP") then {_source modelToWorld ((_source getVariable ["ATLAS_ipCamera",[sideUnknown,"",0.72,[0,0,0.12]]]) select 3)} else {_source modelToWorld [0,-6,2.5]}};
-        private _target=if (_kind=="HELMET") then {_position vectorAdd ((eyeDirection _source) vectorMultiply 100)} else {_position vectorAdd ((vectorDir _source) vectorMultiply 100)};
+        ([_source,_kind] call SICS_fnc_feedPose) params ["_position","_direction"];
         _camera camSetPos _position;
-        _camera camSetTarget _target;
+        _camera camSetTarget (_position vectorAdd (_direction vectorMultiply 100));
         _camera camCommit 0;
         false
     };

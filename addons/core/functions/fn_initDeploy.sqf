@@ -1,7 +1,8 @@
 // Optional ACE deployment; scroll actions cover installations without ACE and camera pickup.
 if (!hasInterface || {is3DEN} || {isNull player}) exitWith {};
-if (isNil "ace_interact_menu_fnc_createAction" && {!(player getVariable ["ATLAS_deployAction",false])}) then {
-    player setVariable ["ATLAS_deployAction",true];
+if (isNil "ace_interact_menu_fnc_createAction" && {(player getVariable ["ATLAS_deployActionUnit",objNull])!=player}) then {
+    // Respawn copies variables but not actions, so remember which body owns the action.
+    player setVariable ["ATLAS_deployActionUnit",player];
     player addAction ["SynapseOS / Deploy IP camera",{[player,"DEPLOY"] remoteExecCall ["SICS_fnc_deployCamera",2]},nil,1.5,true,true,"","_this==_target && {'ATLAS_IPCameraKit' in items _this}"];
 };
 {

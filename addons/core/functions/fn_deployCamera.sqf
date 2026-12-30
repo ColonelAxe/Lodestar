@@ -3,6 +3,8 @@ if (!isServer || {is3DEN}) exitWith {};
 params [["_unit",objNull,[objNull]],["_action","DEPLOY",[""]],["_camera",objNull,[objNull]]];
 if (isNull _unit || {!alive _unit} || {isRemoteExecuted && {remoteExecutedOwner!=owner _unit || {!isPlayer _unit}}}) exitWith {};
 private _notice={params ["_text"];["NOTICE",_text] remoteExecCall ["SICS_fnc_receive",owner _unit]};
+// Inventory commands need the unit's own machine; on a dedicated server players are remote.
+private _inventory={params ["_command"];if (local _unit) then {if (_command=="addItem") then {_unit addItem "ATLAS_IPCameraKit"} else {_unit removeItem "ATLAS_IPCameraKit"}} else {[_unit,"ATLAS_IPCameraKit"] remoteExecCall [_command,_unit]}};
 private _last=_unit getVariable ["ATLAS_deployTime",-10];if (diag_tickTime-_last<1) exitWith {};
 _unit setVariable ["ATLAS_deployTime",diag_tickTime];
 if (_action=="PICKUP") exitWith {
@@ -10,7 +12,7 @@ if (_action=="PICKUP") exitWith {
     private _uid=getPlayerUID _unit;
     if (_camera getVariable ["ATLAS_cameraOwnerUnit",objNull]!=_unit && {_uid=="" || {_camera getVariable ["ATLAS_cameraOwnerUID",""]!=_uid}}) exitWith {["Only the camera's deploying operator may pack it."] call _notice};
     if !(_unit canAdd "ATLAS_IPCameraKit") exitWith {["Make inventory space for the camera kit first."] call _notice};
-    _unit addItem "ATLAS_IPCameraKit";
+    ["addItem"] call _inventory;
     ATLAS_ipCameras=(missionNamespace getVariable ["ATLAS_ipCameras",[]])-[_camera];publicVariable "ATLAS_ipCameras";
     deleteVehicle _camera;["IP camera packed."] call _notice;
 };
@@ -27,6 +29,6 @@ _object setPosATL _position;_object setDir getDir _unit;
 // This validated RPC writes fixed metadata directly. The trusted registration API rejects remote contexts.
 _object setVariable ["ATLAS_ipCamera",[side group _unit,(format ["%1 / Field camera",groupId group _unit]) select [0,48],0.72,[0,0.21,0.21]],true];
 _cameras pushBackUnique _object;ATLAS_ipCameras=_cameras;publicVariable "ATLAS_ipCameras";
-_unit removeItem "ATLAS_IPCameraKit";
+["removeItem"] call _inventory;
 _object setVariable ["ATLAS_cameraOwnerUnit",_unit,true];_object setVariable ["ATLAS_cameraOwnerUID",getPlayerUID _unit,true];
 ["IP camera deployed. Select it from ISR or TOC Manager."] call _notice;

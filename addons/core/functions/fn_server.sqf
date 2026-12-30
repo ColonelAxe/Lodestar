@@ -12,9 +12,11 @@ private _deliver = {
     params ["_record"];
     {if ([_x,_record] call SICS_fnc_recordAccess) then {["RECORD",_record] remoteExecCall ["SICS_fnc_receive",owner _x]}} forEach _audience;
 };
-private _last = SICS_rate getOrDefault [str _owner,-10];
-if (serverTime-_last < 1) exitWith {["NOTICE","Please wait one second between transmissions."] remoteExecCall ["SICS_fnc_receive",_owner]};
-SICS_rate set [str _owner,serverTime];
+// Opening a device must not consume, or be refused by, the transmission limit.
+private _rateKey=str _owner+(["","_SYNC"] select (_type=="SYNC"));
+private _last = SICS_rate getOrDefault [_rateKey,-10];
+if (serverTime-_last < 1) exitWith {if (_type!="SYNC") then {["NOTICE","Please wait one second between transmissions."] remoteExecCall ["SICS_fnc_receive",_owner]}};
+SICS_rate set [_rateKey,serverTime];
 if (_type=="SYNC") exitWith {
     [_unit,true] call SICS_fnc_channelSync;
     ["MARKERS",(values SICS_markers) select {(_x select 1)==_side}] remoteExecCall ["SICS_fnc_receive",_owner];

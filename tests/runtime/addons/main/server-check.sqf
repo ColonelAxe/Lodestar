@@ -127,6 +127,27 @@ private _logicGroup = group _setup;
 {deleteVehicle _x} forEach [_setup,_master,_mapScreen,_isrScreen];
 deleteGroup _logicGroup;
 {missionNamespace setVariable [_x,nil]} forEach ["TOCTestMaster","TOCTestMap","tocTestVideo"];
+// Zeus setup resolves nearby original equipment without Eden synchronisation.
+private _zeusGroup=createGroup sideLogic;
+private _station=createVehicle ["ATLAS_TOCWorkstation",[1600,1500,0],[],0,"NONE"];
+private _panels=[1602,1604] apply {createVehicle ["ATLAS_TOCMonitor",[_x,1500,0],[],0,"NONE"]};
+private _zeusCamera=createVehicle ["ATLAS_IPCamera",[1640,1500,0],[],0,"NONE"];
+sleep 1.5;
+private _zeusRoom=_zeusGroup createUnit ["ATLAS_ZeusRoomEast",[1601,1500,0],[],0,"NONE"];
+private _zeusFeed=_zeusGroup createUnit ["ATLAS_ZeusCameraEast",[1640,1500,0],[],0,"NONE"];
+{[_x,[],true] call SICS_fnc_zeusSetup} forEach [_zeusRoom,_zeusFeed];
+sleep 2;
+["zeus_room_linked",count (_station getVariable ["ATLAS_tocSlots",[]])==2] call _log;
+["zeus_room_side",(_station getVariable ["SICS_side",west])==east && {_panels findIf {(_x getVariable ["ATLAS_briefSide",west])!=east}<0}] call _log;
+["zeus_camera_side",((_zeusCamera getVariable ["ATLAS_ipCamera",[west]]) select 0)==east] call _log;
+["zeus_modules_removed",isNull _zeusRoom && {isNull _zeusFeed}] call _log;
+["equipment_upright",((boundingBoxReal _station) select 1) select 2>0.4] call _log;
+// The drone view must come from its sensor, not the external chase position.
+private _drone=createVehicle ["B_UAV_01_F",[1660,1500,50],[],0,"FLY"];createVehicleCrew _drone;
+private _pose=[_drone,"UAV"] call SICS_fnc_feedPose;
+["uav_sensor_pose",((_pose select 0) distance (_drone modelToWorld [0,0,0]))<3 && {abs (vectorMagnitude (_pose select 1)-1)<0.01}] call _log;
+deleteVehicleCrew _drone;
+{deleteVehicle _x} forEach ([_drone,_station,_zeusCamera]+_panels);deleteGroup _zeusGroup;
 ["journal",ATLAS_journal findIf {_x select 7=="COMPLETED"}>=0 && {count ATLAS_journal>10}] call _log;
 deleteVehicle _screen;deleteVehicle _unit;deleteGroup _group;
 diag_log "ATLAS_SERVER_TEST COMPLETE";

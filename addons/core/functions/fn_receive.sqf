@@ -79,6 +79,7 @@ if (_kind=="CHANNELS") exitWith {
     [] call SICS_fnc_channelUI;
     if (missionNamespace getVariable ["SICS_osApp",""]=="NOTIFICATIONS" && {!isNull findDisplay 87000}) then {[] call SICS_fnc_notifications};
 };
+if (_kind=="CURATOR") exitWith {[objNull,_data] call BIS_fnc_showCuratorFeedbackMessage};
 if (_kind=="NOTICE") exitWith {
     if (_data=="Transmission accepted by server." && {missionNamespace getVariable ["SICS_tab",""]=="MESSAGES"}) then {
         private _edit=findDisplay 87000 displayCtrl 106;

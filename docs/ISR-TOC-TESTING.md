@@ -16,6 +16,15 @@
 - From the master workstation, brief a published overlay on Screen 1. Switch Screen 1 through Standby and back to Map, and verify that it restores the briefing while Screen 2 stays on its feed.
 - With two same-side clients and an opposing-side client, check that screen changes replicate, a late joiner sees the current modes, and only nearby same-side players can control the master. Destroy or remove a selected source and verify the screen releases the camera and shows an awaiting-source status in the console.
 
+## Zeus setup
+
+1. Place a SynapseOS Command Workstation (or Projector) and up to four screens within 15 metres of it.
+2. Under **Modules → SynapseOS / Command Element Setup**, place **TOC / Link room** for the right side within 10 metres of the workstation. The nearest unassigned screens are linked and start on Map.
+3. For a camera, place **ISR / Assign IP camera** for the right side within 5 metres of a SynapseOS IP Camera.
+4. A Zeus message reports the result and the module removes itself. A room that is already set up is left alone; to rebuild one, delete and replace its equipment.
+
+Acceptance: test each side from a dedicated server with a remote Zeus, confirm the message appears, and check that a late joiner can use the room.
+
 ## TOC / Synced Displays
 
 1. In Eden place TOC / Synced Displays (SynapseOS / Command Element Setup).

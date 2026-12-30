@@ -16,5 +16,5 @@ ATLAS_photoMeta=createHashMap;ATLAS_photoUploaded=createHashMap;ATLAS_photoRecor
 ATLAS_cameraSelected="";ATLAS_reportPhoto="";ATLAS_noticeSelected=-1;SICS_pendingChatDraft="";
 SICS_osLastApp="HOME";
 ATLAS_clientOperations=createHashMap;ATLAS_clientJournal=[];ATLAS_opsSelected="";ATLAS_opsDraftPoints=[];
-ATLAS_followRoute="";ATLAS_networkTracks=createHashMap;ATLAS_hiddenPlans=[];
+ATLAS_followRoute="";ATLAS_networkTracks=createHashMap;ATLAS_trackCache=nil;ATLAS_hiddenPlans=[];
 ATLAS_operationDraft=[];ATLAS_redrawDraft=[];ATLAS_opsCapture=false;ATLAS_operationsHydrated=false;

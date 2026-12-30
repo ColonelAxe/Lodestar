@@ -33,7 +33,16 @@ ATLAS_tocCameras=_cameras select {
         if (count _feed==4 && {isNull (_screen getVariable ["ATLAS_tocCamera",objNull])}) then {
             _feed params ["_source","_selection","_side","_kind"];
             if (_managed && {_selection<count getObjectTextures _screen}) then {
-                private _texture = "#(rgb,8,8,3)color(0.02,0.04,0.06,1)";
+                // Say why a screen shows no picture instead of leaving it black.
+                private _state = call {
+                    if (side group player!=_side) exitWith {"RESTRICTED"};
+                    if (_kind=="STANDBY") exitWith {"STANDBY"};
+                    if !([_source,_kind] in _allowed) exitWith {"AWAITING SOURCE"};
+                    if (!isPiPEnabled) exitWith {"ENABLE PICTURE IN PICTURE"};
+                    if (count ATLAS_tocCameras>=8) exitWith {"FEED LIMIT REACHED"};
+                    "CONNECTING"
+                };
+                private _texture = format ['#(rgb,1024,512,3)text(1,1,"RobotoCondensed",0.1,"#050f17","#9fd3e0","SynapseOS\n%1")',_state];
                 private _name = _screen getVariable ["ATLAS_briefName",""];
                 if (_kind=="MAP" && {_name!=""} && {side group player==_side}) then {
                     _texture = format ['#(rgb,2048,2048,1)ui("ATLAS_BriefDisplay","%1")',_name];
@@ -43,7 +52,7 @@ ATLAS_tocCameras=_cameras select {
                     _screen setVariable ["ATLAS_tocBaseTexture",_texture];
                 };
             };
-            if (count ATLAS_tocCameras<8 && {side group player==_side} && {[_source,_kind] in _allowed} && {_selection<count getObjectTextures _screen}) then {
+            if (isPiPEnabled && {count ATLAS_tocCameras<8} && {side group player==_side} && {[_source,_kind] in _allowed} && {_selection<count getObjectTextures _screen}) then {
                 ATLAS_tocCameraSequence=(missionNamespace getVariable ["ATLAS_tocCameraSequence",0])+1;
                 private _target="ATLAS_TOC_"+str ATLAS_tocCameraSequence;
                 private _camera="camera" camCreate (getPosATL _source);

@@ -1,4 +1,5 @@
 # Original SynapseOS TOC meshes. No third-party model input.
+# Meshes are described as x / forward / up. MLOD files store x / up / forward with inward normals.
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $out=Join-Path $root 'addons/core/models'
@@ -24,8 +25,8 @@ public class SynapseTocModels {
  static void Z(BinaryWriter b,string s){b.Write(Encoding.ASCII.GetBytes(s));b.Write((byte)0);}
  static void Tag(BinaryWriter b,string name,byte[] data){b.Write((byte)1);Z(b,name);b.Write((uint)data.Length);b.Write(data);}
  static void Lod(BinaryWriter b,Mesh m,float resolution,bool geometry){b.Write(Encoding.ASCII.GetBytes("P3DM"));b.Write((uint)28);b.Write((uint)256);b.Write((uint)m.p.Count);b.Write((uint)m.n.Count);b.Write((uint)m.f.Count);b.Write((uint)0);
- foreach(var p in m.p){foreach(var v in p)b.Write(v);b.Write((uint)0);}foreach(var n in m.n)foreach(var v in n)b.Write(v);
- foreach(var f in m.f){b.Write((uint)4);for(int i=0;i<4;i++){b.Write((uint)f.p[i]);b.Write((uint)f.n);b.Write((float)(i>=2?1:0));b.Write((float)(i==0||i==3?1:0));}b.Write((uint)0);Z(b,f.tex);Z(b,"");}
+ foreach(var p in m.p){b.Write(p[0]);b.Write(p[2]);b.Write(p[1]);b.Write((uint)0);}foreach(var n in m.n){b.Write(-n[0]);b.Write(-n[2]);b.Write(-n[1]);}
+ foreach(var f in m.f){b.Write((uint)4);for(int i=0;i<4;i++){b.Write((uint)f.p[i]);b.Write((uint)f.n);b.Write((float)(i>=2?0:1));b.Write((float)(i==0||i==3?1:0));}b.Write((uint)0);Z(b,f.tex);Z(b,"");}
  b.Write(Encoding.ASCII.GetBytes("TAGG"));byte[] selection=new byte[m.p.Count+m.f.Count];
  if(geometry){for(int i=0;i<selection.Length;i++)selection[i]=1;Tag(b,"component01",selection);using(var ms=new MemoryStream()){using(var w=new BinaryWriter(ms)){for(int i=0;i<m.p.Count;i++)w.Write(40f/m.p.Count);Tag(b,"#Mass#",ms.ToArray());}}}
  else{for(int i=0;i<m.f.Count;i++)if(m.f[i].screen){selection[m.p.Count+i]=1;foreach(int p in m.f[i].p)selection[p]=1;}if(Array.Exists(selection,v=>v!=0))Tag(b,"screen",selection);}
