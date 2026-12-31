@@ -1,5 +1,13 @@
 # ATLAS TOC displays in Eden
 
+## TOC / Synced Equipment Setup (quickest)
+
+1. Place a laptop, computer or SynapseOS Command Workstation and up to four screens.
+2. Place **TOC / Synced Equipment Setup** and sync the laptop and screens to it. Unsynced equipment within 10 metres is used when nothing suitable is synced.
+3. Preview. Chat reports "Room ready" or the reason it failed. Within 5 metres, look at the laptop and use the scroll menu: **Open SynapseOS** and **ATLAS / TOC Displays**.
+
+A laptop placed as an inventory item is replaced by the matching prop at mission start.
+
 ## TOC Setup
 
 1. Place a laptop or PC and set its Eden **Variable Name** to `Master`.
@@ -18,7 +26,7 @@
 
 ## Zeus setup
 
-1. Place a SynapseOS Command Workstation (or Projector) and up to four screens within 15 metres of it.
+1. Place a laptop, computer or SynapseOS Command Workstation (or Projector) and up to four screens within 15 metres of it.
 2. Under **Modules → SynapseOS / Command Element Setup**, place **TOC / Link room** for the right side within 10 metres of the workstation. The nearest unassigned screens are linked and start on Map.
 3. For a camera, place **ISR / Assign IP camera** for the right side within 5 metres of a SynapseOS IP Camera.
 4. A Zeus message reports the result and the module removes itself. A room that is already set up is left alone; to rebuild one, delete and replace its equipment.

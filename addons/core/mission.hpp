@@ -20,7 +20,7 @@ class CfgVehicles {
     };
     class ATLAS_ModuleTOCRoom: ATLAS_ModuleProjection {
         displayName="TOC / Synced Equipment Setup";function="SICS_fnc_moduleTOCRoom";
-        class ModuleDescription {description="Sync one SynapseOS Command Workstation and up to four display surfaces. This builds a room without object variable names. Configure its side and screen selection here, then open the TOC Manager app or interact with the workstation to control each screen independently.";};
+        class ModuleDescription {description="Sync one laptop, computer or SynapseOS Command Workstation and up to four screens. If nothing suitable is synced, the nearest equipment within 10 m is used. The result is shown in chat when you preview. This builds a room without object variable names. Configure its side and screen selection here, then open the TOC Manager app or interact with the workstation to control each screen independently.";};
     };
     // Zeus has no synchronisation, so each side has its own ready-made module.
     class ATLAS_ZeusRoomWest: Module_F {
@@ -106,13 +106,13 @@ class Cfg3DEN {
     class Object {class AttributeCategories {class ATLAS_Attributes {
         displayName="SynapseOS / Command Element Setup";collapsed=1;
         class Attributes {
-            class ATLAS_ObjectSide {displayName="[TOC EQUIPMENT] Side (0 east / 1 west / 2 independent / 3 civilian)";property="ATLAS_objectSide";control="Edit";typeName="NUMBER";defaultValue="1";expression="_this setVariable ['ATLAS_objectSide',_value,true]";condition="object";};
-            class ATLAS_EquipmentName {displayName="[TOC EQUIPMENT] Station / camera name";property="ATLAS_equipmentName";control="Edit";typeName="STRING";defaultValue="''";expression="_this setVariable ['ATLAS_equipmentName',_value,true]";condition="object";};
-            class ATLAS_Commander {displayName="[COMMAND] Assign ATLAS commander";property="ATLAS_commander";control="Checkbox";typeName="BOOL";defaultValue="false";expression="if (_this isKindOf 'Man') then {_this setVariable ['ATLAS_commander',_value,true]}";condition="object";};
+            class ATLAS_ObjectSide {displayName="[TOC EQUIPMENT] Side (0 east / 1 west / 2 independent / 3 civilian)";property="ATLAS_objectSide";control="Edit";typeName="NUMBER";defaultValue="1";expression="if (_value isNotEqualTo 1) then {_this setVariable ['ATLAS_objectSide',_value,true]}";condition="1";};
+            class ATLAS_EquipmentName {displayName="[TOC EQUIPMENT] Station / camera name";property="ATLAS_equipmentName";control="Edit";typeName="STRING";defaultValue="''";expression="if (_value isNotEqualTo '') then {_this setVariable ['ATLAS_equipmentName',_value,true]}";condition="1";};
+            class ATLAS_Commander {displayName="[COMMAND] Assign ATLAS commander";property="ATLAS_commander";control="Checkbox";typeName="BOOL";defaultValue="false";expression="if (_value && {_this isKindOf 'Man'}) then {_this setVariable ['ATLAS_commander',_value,true]}";condition="objectBrain";};
             class ATLAS_Console {displayName="[VEHICLE] Enable compatible vehicle console";property="ATLAS_consoleEnabled";control="Checkbox";typeName="BOOL";defaultValue="true";expression="_this setVariable ['ATLAS_consoleEnabled',_value,true]";condition="objectVehicle";};
-            class ATLAS_ScreenSide {displayName="[TOC] Briefing screen side (0 east / 1 west / 2 independent / 3 civilian)";property="ATLAS_briefSideIndex";control="Edit";typeName="NUMBER";defaultValue="1";expression="_this setVariable ['ATLAS_briefSideIndex',_value,true]";condition="object";};
-            class ATLAS_ScreenSelection {displayName="[TOC] Briefing screen texture selection";property="ATLAS_briefSelection";control="Edit";typeName="NUMBER";defaultValue="0";expression="_this setVariable ['ATLAS_briefSelection',_value,true]";condition="object";};
-            class ATLAS_BriefingScreen {displayName="[TOC] Register briefing screen / command room";property="ATLAS_isBriefingScreen";control="Checkbox";typeName="BOOL";defaultValue="false";condition="object";expression="if (_value && {isServer}) then {[_this] spawn {params ['_object'];sleep 0.5;private _index=(_object getVariable ['ATLAS_briefSideIndex',1]) max 0 min 3;[_object,[east,west,resistance,civilian] select floor _index,_object getVariable ['ATLAS_briefSelection',0]] call SICS_fnc_briefingScreen}}";};
+            class ATLAS_ScreenSide {displayName="[TOC] Briefing screen side (0 east / 1 west / 2 independent / 3 civilian)";property="ATLAS_briefSideIndex";control="Edit";typeName="NUMBER";defaultValue="1";expression="if (_value isNotEqualTo 1) then {_this setVariable ['ATLAS_briefSideIndex',_value,true]}";condition="1";};
+            class ATLAS_ScreenSelection {displayName="[TOC] Briefing screen texture selection";property="ATLAS_briefSelection";control="Edit";typeName="NUMBER";defaultValue="0";expression="if (_value isNotEqualTo 0) then {_this setVariable ['ATLAS_briefSelection',_value,true]}";condition="1";};
+            class ATLAS_BriefingScreen {displayName="[TOC] Register briefing screen / command room";property="ATLAS_isBriefingScreen";control="Checkbox";typeName="BOOL";defaultValue="false";condition="1";expression="if (_value && {isServer}) then {[_this] spawn {params ['_object'];sleep 0.5;private _index=(_object getVariable ['ATLAS_briefSideIndex',1]) max 0 min 3;[_object,[east,west,resistance,civilian] select floor _index,_object getVariable ['ATLAS_briefSelection',0]] call SICS_fnc_briefingScreen}}";};
         };
     };};};
 };

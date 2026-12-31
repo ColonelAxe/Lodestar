@@ -1,7 +1,8 @@
+class CBA_Extended_EventHandlers_base;
 class CfgPatches {
     class sics_core {
         name = "SynapseOS Modular Tactical Platform";
-        versionStr = "0.13.0-beta.2";
+        versionStr = "0.13.0-beta.3";
         units[] = {"ATLAS_ModuleSettings","ATLAS_ModuleTOC","ATLAS_ModuleTOCSetup","ATLAS_ModuleIPCamera","ATLAS_ModuleProjection","ATLAS_ModuleTOCRoom","ATLAS_ZeusRoomWest","ATLAS_ZeusRoomEast","ATLAS_ZeusRoomIndependent","ATLAS_ZeusRoomCivilian","ATLAS_ZeusCameraWest","ATLAS_ZeusCameraEast","ATLAS_ZeusCameraIndependent","ATLAS_ZeusCameraCivilian","ATLAS_TOCMonitor","ATLAS_TOCTripod","ATLAS_ProjectionScreen","ATLAS_TOCWorkstation","ATLAS_Projector","ATLAS_IPCamera"};
         weapons[] = {"ATLAS_Tablet","ATLAS_Phone","ATLAS_HelmetCam","ATLAS_MicroDAGR","ATLAS_IPCameraKit"};
         requiredVersion = 2.18;
@@ -40,7 +41,7 @@ class CfgFunctions {
             class notify {};
             class tracks {};
             class trackEntries {};
-            class isrSources {}; class feedPose {}; class zeusSetup {}; class registerIPCamera {}; class deployCamera {}; class initDeploy {}; class moduleIPCamera {}; class moduleProjection {}; class moduleTOCRoom {}; class initTOCObject {}; class isrRefresh {}; class moduleTOC {}; class tocScreens {}; class tocSelect {}; class tocActions {}; class tocUpdate {};
+            class isrSources {}; class feedPose {}; class zeusSetup {}; class tocEquipment {}; class tocReport {}; class registerIPCamera {}; class deployCamera {}; class initDeploy {}; class moduleIPCamera {}; class moduleProjection {}; class moduleTOCRoom {}; class initTOCObject {}; class isrRefresh {}; class moduleTOC {}; class tocScreens {}; class tocSelect {}; class tocActions {}; class tocUpdate {};
             class moduleTOCSetup {}; class tocConsole {}; class tocManager {}; class tocMap {}; class tocMapServer {}; class mfdDraw {};
             class centre {};
             class inspect {};

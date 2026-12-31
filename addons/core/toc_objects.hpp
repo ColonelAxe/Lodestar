@@ -5,6 +5,9 @@ class ATLAS_TOCMonitor: House_F {
     model="\x\sics\addons\core\models\atlas_monitor.p3d";
     hiddenSelections[]={"screen"};hiddenSelectionsTextures[]={"#(rgb,8,8,3)color(0.008,0.022,0.03,1)"};
     simulation="house";destrType="DestructNo";armor=120;mapSize=0.8;cost=0;
+    // CBA leaves buildings out of its event handlers; without this the equipment never registers itself.
+    SLX_XEH_DISABLED=0;
+    class EventHandlers {class CBA_Extended_EventHandlers: CBA_Extended_EventHandlers_base {};};
 };
 class ATLAS_TOCTripod: ATLAS_TOCMonitor {displayName="SynapseOS / Tripod Display";model="\x\sics\addons\core\models\atlas_tripod.p3d";mapSize=1.5;};
 class ATLAS_ProjectionScreen: ATLAS_TOCMonitor {displayName="SynapseOS / Projection Screen";model="\x\sics\addons\core\models\atlas_projection_screen.p3d";mapSize=2.5;};

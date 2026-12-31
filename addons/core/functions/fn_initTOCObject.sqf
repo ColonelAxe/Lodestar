@@ -20,4 +20,4 @@ if (_kind=="WORKSTATION") exitWith {
         ATLAS_tocMasters=missionNamespace getVariable ["ATLAS_tocMasters",[]];ATLAS_tocMasters pushBackUnique _object;publicVariable "ATLAS_tocMasters";
     };
 };
-if !(_object in (missionNamespace getVariable ["ATLAS_briefScreens",[]])) then {_object setVariable ["ATLAS_autoScreen",true,true];[_object,_side,0,_name] call SICS_fnc_briefingScreen};
+if !(_object in ((missionNamespace getVariable ["ATLAS_briefScreens",[]])+(missionNamespace getVariable ["ATLAS_tocDisplays",[]]))) then {_object setVariable ["ATLAS_autoScreen",true,true];[_object,_side,0,_name] call SICS_fnc_briefingScreen};

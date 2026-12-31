@@ -1,3 +1,14 @@
+[h2]0.13.0 beta 3 — command-post setup repair[/h2]
+[list]
+[*]TOC / Synced Equipment Setup and the Zeus room modules now accept ordinary laptops and computers as the control station, not only the SynapseOS workstation.
+[*]If no suitable equipment is synced, the nearest laptop, workstation and screens within 10 metres are used.
+[*]Laptops placed as inventory items are replaced by the matching prop at mission start so nobody can pick the room up.
+[*]The setup result, including the reason when it fails, is shown in chat to the host or single-player tester and written to the log.
+[*]SynapseOS screens, workstations and IP cameras now register themselves; CBA event handlers were not reaching them before.
+[*]Fixed Eden attribute conditions that produced errors and hid equipment settings.
+[*]A screen synced to both a room and TOC / Synced Displays now joins the room. Added an ACE interaction to open a workstation.
+[/list]
+
 [h2]0.13.0 beta 2 — command-post repairs and Zeus setup[/h2]
 Original command-post models now stand upright with outward faces and unmirrored screens.
 Zeus can link a workstation and up to four nearby screens into a room, and assign IP cameras, for any side.

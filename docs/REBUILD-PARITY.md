@@ -1,4 +1,4 @@
-# Independent SynapseOS rebuild — 0.13.0 beta 2
+# Independent SynapseOS rebuild — 0.13.0 beta 3
 
 ## Scope and provenance
 

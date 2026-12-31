@@ -142,6 +142,26 @@ sleep 2;
 ["zeus_camera_side",((_zeusCamera getVariable ["ATLAS_ipCamera",[west]]) select 0)==east] call _log;
 ["zeus_modules_removed",isNull _zeusRoom && {isNull _zeusFeed}] call _log;
 ["equipment_upright",((boundingBoxReal _station) select 1) select 2>0.4] call _log;
+// A room module accepts ordinary laptops, including inventory items, and unsynced nearby equipment.
+private _roomGroup=createGroup sideLogic;
+private _item=createVehicle ["Item_Laptop_Unfolded",[1700,1500,0],[],0,"CAN_COLLIDE"];
+private _tripod=createVehicle ["Land_TripodScreen_01_large_F",[1703,1500,0],[],0,"NONE"];
+private _room=_roomGroup createUnit ["Logic",[1701,1500,0],[],0,"NONE"];
+private _shared=_roomGroup createUnit ["Logic",[1701,1502,0],[],0,"NONE"];
+[_shared,[_tripod],true] call SICS_fnc_moduleTOC;
+[_room,[_item,_tripod],true] call SICS_fnc_moduleTOCRoom;
+private _laptop=_tripod getVariable ["ATLAS_tocMaster",objNull];
+["room_item_laptop_replaced",typeOf _laptop=="Land_Laptop_unfolded_F" && {isNull _item}] call _log;
+["room_shared_screen_joins",count (_laptop getVariable ["ATLAS_tocSlots",[]])==1] call _log;
+private _nearLaptop=createVehicle ["Land_Laptop_unfolded_F",[1750,1500,0],[],0,"NONE"];
+private _nearScreen=createVehicle ["Land_TripodScreen_01_large_F",[1753,1500,0],[],0,"NONE"];
+private _nearRoom=_roomGroup createUnit ["Logic",[1751,1500,0],[],0,"NONE"];
+[_nearRoom,[],true] call SICS_fnc_moduleTOCRoom;
+["room_nearby_fallback",(_nearScreen getVariable ["ATLAS_tocMaster",objNull])==_nearLaptop] call _log;
+private _autoStation=createVehicle ["ATLAS_TOCWorkstation",[1800,1500,0],[],0,"NONE"];
+sleep 1.5;
+["equipment_auto_registered",_autoStation getVariable ["SICS_toc",false]] call _log;
+{deleteVehicle _x} forEach [_laptop,_tripod,_room,_shared,_nearLaptop,_nearScreen,_nearRoom,_autoStation];deleteGroup _roomGroup;
 // The drone view must come from its sensor, not the external chase position.
 private _drone=createVehicle ["B_UAV_01_F",[1660,1500,50],[],0,"FLY"];createVehicleCrew _drone;
 private _pose=[_drone,"UAV"] call SICS_fnc_feedPose;

@@ -19,19 +19,17 @@ _logic setVariable ["ATLAS_zeusHandled",true];
         _text=if ([_camera,_side,_name,0.72,[0,0.21,0.21]] call SICS_fnc_registerIPCamera) then {format ["%1 now streams to %2.",_name,_side]} else {"The camera could not be registered. The mission limit is 32 cameras."};
     } else {
         private _masters=missionNamespace getVariable ["ATLAS_tocMasters",[]];
-        private _master=((nearestObjects [_logic,["ATLAS_TOCWorkstation","ATLAS_Projector"],10]) select {alive _x && {!(_x in _masters) || {_x getVariable ["ATLAS_autoMaster",false]}}}) param [0,objNull];
-        if (isNull _master) exitWith {_text="Place this within 10 m of an unassigned SynapseOS workstation or projector."};
-        private _classes=["ATLAS_TOCMonitor","Land_TripodScreen_01_large_F","Land_TripodScreen_01_dual_v1_F","Land_TripodScreen_01_dual_v2_F","Land_PCSet_01_screen_F","Land_FlatTV_01_F","Land_BriefingRoomScreen_01_F"];
         private _busy=(missionNamespace getVariable ["ATLAS_tocDisplays",[]])+(missionNamespace getVariable ["ATLAS_briefScreens",[]]);
-        private _screens=(nearestObjects [_master,_classes,15]) select {
-            alive _x && {_x!=_master} && {!(_x in _masters)} && {count getObjectTextures _x>0} &&
-                {!(_x isKindOf "ATLAS_TOCWorkstation")} && {!(_x isKindOf "ATLAS_Projector")} && {!(_x isKindOf "ATLAS_IPCamera")} &&
-                {!(_x in _busy) || {_x getVariable ["ATLAS_autoScreen",false]}}
+        private _master=((["MASTER",nearestObjects [_logic,[],10]] call SICS_fnc_tocEquipment) select {!(_x in _busy) && {!(_x in _masters) || {_x getVariable ["ATLAS_autoMaster",false]}}}) param [0,objNull];
+        if (isNull _master) exitWith {_text="Place this within 10 m of an unassigned laptop, computer, SynapseOS workstation or projector."};
+        private _screens=(["SCREEN",nearestObjects [_master,[],15]] call SICS_fnc_tocEquipment) select {
+            _x!=_master && {!(_x in _masters)} && {!(_x in _busy) || {_x getVariable ["ATLAS_autoScreen",false]}}
         };
         if (_screens isEqualTo []) exitWith {_text="No unassigned screens within 15 m of the workstation."};
         _logic setVariable ["roomSide",_index];_logic setVariable ["textureSelection",0];
-        [_logic,[_master]+(_screens select [0,4]),true,["PROJECTOR","WORKSTATION"] select (_master isKindOf "ATLAS_TOCWorkstation")] call SICS_fnc_moduleProjection;
-        private _count=count (_master getVariable ["ATLAS_tocSlots",[]]);
+        [_logic,[_master]+(_screens select [0,4]),true,["WORKSTATION","PROJECTOR"] select (_master isKindOf "ATLAS_Projector")] call SICS_fnc_moduleProjection;
+        private _linked=(_screens select 0) getVariable ["ATLAS_tocMaster",objNull];
+        private _count=count (_linked getVariable ["ATLAS_tocSlots",[]]);
         _text=if (_count>0) then {format ["Command post ready for %1: %2 screen(s) linked.",_side,_count]} else {"The room could not be created. Check the server log."};
     };
     diag_log format ["ATLAS Zeus setup (%1): %2",getPosATL _logic,_text];

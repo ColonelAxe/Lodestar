@@ -1,5 +1,7 @@
 params [["_logic",objNull],["_objects",[]],["_activated",true]];
 if (!isServer || {!_activated} || {isNull _logic} || {isRemoteExecuted}) exitWith {};
+_objects=(_objects+synchronizedObjects _logic) select {!isNull _x};_objects=_objects arrayIntersect _objects;
+if (_objects findIf {!(_x isKindOf "Logic")}<0) exitWith {["No screens are synced to the TOC / Synced Displays module."] call SICS_fnc_tocReport};
 private _side=[east,west,resistance,civilian] select (floor ((_logic getVariable ["tocSide",1]) max 0 min 3));
 private _selection=floor ((_logic getVariable ["tocSelection",0]) max 0);
 private _sources=_objects select {getNumber (configOf _x >> "isUav")==1 || {_x isKindOf "Man" && {"ATLAS_HelmetCam" in (items _x+assignedItems _x)}}};

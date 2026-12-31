@@ -5,8 +5,7 @@ if (!isServer || {!_activated} || {isNull _logic} || {isRemoteExecuted}) exitWit
 private _report = {
     params ["_field","_message"];
     private _text = format ["ATLAS TOC Setup (%1), %2: %3",getPosATL _logic,_field,_message];
-    diag_log _text;
-    if (!isMultiplayer && {hasInterface}) then {systemChat _text};
+    [_text] call SICS_fnc_tocReport;
 };
 private _resolve = {
     params ["_name"];
@@ -20,6 +19,10 @@ private _master = [_masterName] call _resolve;
 if (isNull _master) exitWith {["Master device",format ["'%1' must name an Eden object.",_masterName]] call _report};
 private _displays = missionNamespace getVariable ["ATLAS_tocDisplays",[]];
 private _masters = missionNamespace getVariable ["ATLAS_tocMasters",[]];
+// The same laptop may also be synced to TOC / Synced Displays; as the control station it stops being a display.
+if (_master in _displays && {isNull (_master getVariable ["ATLAS_tocMaster",objNull])}) then {
+    _displays=_displays-[_master];_master setVariable ["ATLAS_tocFeed",nil,true];
+};
 if ((_master in _masters && {!(_master getVariable ["ATLAS_autoMaster",false])}) || {_master in _displays} || {_master in (missionNamespace getVariable ["ATLAS_briefScreens",[]])}) exitWith {
     ["Master device",format ["'%1' is already assigned to a TOC.",_masterName]] call _report;
 };
@@ -35,6 +38,10 @@ for "_slot" from 1 to 4 do {
         if (isNull _screen) then {
             [_field,format ["'%1' does not resolve to an Eden object.",_name]] call _report;
         } else {
+            // A screen also synced to TOC / Synced Displays joins the room instead of blocking it.
+            if (_screen in _displays && {isNull (_screen getVariable ["ATLAS_tocMaster",objNull])}) then {
+                _displays=_displays-[_screen];_screen setVariable ["ATLAS_autoScreen",true];
+            };
             if (_screen == _master || {_screen in _displays} || {_screen in _masters} || {_screen in (missionNamespace getVariable ["ATLAS_briefScreens",[]]) && {!(_screen getVariable ["ATLAS_autoScreen",false])}}) then {
                 [_field,format ["'%1' is already assigned to a TOC.",_name]] call _report;
             } else {
