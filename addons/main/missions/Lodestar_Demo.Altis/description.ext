@@ -1,0 +1,8 @@
+author = "Axion Interactive";
+onLoadName = "Lodestar Demo";
+onLoadMission = "A command post, a drone and a few squads to try everything.";
+enableDebugConsole = 1;
+respawn = 3;
+respawnDelay = 5;
+respawnOnStart = -1;
+class Header {gameType = "Coop"; minPlayers = 1; maxPlayers = 4;};

@@ -1,0 +1,7 @@
+* text=auto
+*.paa binary
+*.p3d binary
+*.wav binary
+*.png binary
+*.ttf binary
+*.jpg binary

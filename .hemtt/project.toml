@@ -1,12 +1,14 @@
-name = "SynapseOS Modular Tactical Platform"
-prefix = "sics"
+name = "Lodestar"
+author = "Axion Interactive"
+prefix = "lodestar"
 mainprefix = "x"
-author = "ATLAS Team"
-[version]
-major = 0
-minor = 13
-patch = 0
-git_hash = 0
-[files]
-include = ["mod.cpp", "README.md", "LICENSE", "docs/**"]
 
+[version]
+major = 1
+minor = 0
+patch = 0
+build = 33
+git_hash = 0
+
+[files]
+include = ["mod.cpp", "LICENSE", "README.md", "TESTING.md", "MISSIONS.md"]

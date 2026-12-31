@@ -1,6 +1,8 @@
-name = "SynapseOS - Modular Tactical Platform";
+name = "Lodestar";
 author = "Axion Interactive";
-tooltip = "SynapseOS | ATLAS 0.13.0 beta 2 candidate";
-overview = "Modular tablet, phone and vehicle platform for Arma 3, featuring the ATLAS battlefield-management application.";
-
-
+tooltip = "Lodestar 1.0 test 33";
+overview = "Command posts, tablets and a walking display for sci-fi units.";
+picture = "x\lodestar\addons\main\ui\logo_lodestar_ca.paa";
+logo = "x\lodestar\addons\main\ui\logo_lodestar_ca.paa";
+logoOver = "x\lodestar\addons\main\ui\logo_lodestar_ca.paa";
+logoSmall = "x\lodestar\addons\main\ui\logo_lodestar_ca.paa";

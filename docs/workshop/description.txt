@@ -1,0 +1,90 @@
+[img]https://raw.githubusercontent.com/ColonelAxe/Lodestar/dev/docs/workshop/banners/0-top.jpg[/img]
+
+[b]Lodestar gives your unit a command post, a tablet, a wrist terminal and one shared map.[/b] Made for sci-fi units, and usable in any mission.
+
+[b]This is a test version.[/b] Expect bugs, and please report them. It hasn't been tested with a full server yet.
+
+[img]https://raw.githubusercontent.com/ColonelAxe/Lodestar/dev/docs/workshop/banners/1-features.jpg[/img]
+
+[b]Map and messages[/b]
+[list]
+[*]Holocom, a live map with friendly groups, vehicles, markers and drawings. They also show on the normal Arma map.
+[*]Chat, orders, contact reports, photos and shared timers.
+[*]Aim at an enemy and mark it on everyone's map.
+[*]Your radio channels on screen, with TFAR or ACRE.
+[/list]
+
+[b]Command post[/b]
+[list]
+[*]Big screens with the shared map, helmet cameras, fixed cameras and drones.
+[*]A 3D table with the terrain, units and vehicles standing on it.
+[*]Send AI squads by pointing at the table.
+[*]Hologram calls, to the command post or between players.
+[/list]
+
+[b]Drones, sensors and vehicles[/b]
+[list]
+[*]Fly drones and use their guns from your tablet or wrist terminal.
+[*]Motion sensors that warn you when someone comes near.
+[*]Fuel, damage and ammo of friendly vehicles.
+[*]Draw a flight path on the map and follow it from the cockpit.
+[/list]
+
+[b]And more[/b]
+[list]
+[*]A tablet you can put down, share and pick up.
+[*]Recover a fallen soldier's recorder and replay their last minutes.
+[*]A campaign that remembers places and losses between missions.
+[*]A quiet HUD that you can rearrange, with its own layout beside OPTRE's VISR.
+[/list]
+
+[img]https://raw.githubusercontent.com/ColonelAxe/Lodestar/dev/docs/workshop/banners/2-how-to-start.jpg[/img]
+
+[olist]
+[*]Subscribe to Lodestar and CBA_A3, and turn both on in the launcher.
+[*]Turn on Picture in Picture in the video options, or cameras stay dark.
+[*]Open Scenarios, Lodestar Demo.
+[*]Press Shift+K.
+[/olist]
+
+In your own missions you find the tablet and wrist terminal in the Arsenal. After an update, always start a mission from the beginning, not from a save.
+
+[img]https://raw.githubusercontent.com/ColonelAxe/Lodestar/dev/docs/workshop/banners/3-controls.jpg[/img]
+
+[table]
+[tr][th]Key[/th][th]What it does[/th][/tr]
+[tr][td]Shift+K[/td][td]Open your device[/td][/tr]
+[tr][td]Shift+J[/td][td]Open the wrist terminal[/td][/tr]
+[tr][td]Ctrl+K[/td][td]HUD on or off[/td][/tr]
+[tr][td]Alt+K[/td][td]Accept an order, or answer a call[/td][/tr]
+[tr][td]Ctrl+Shift+K[/td][td]Chat[/td][/tr]
+[tr][td]Ctrl+Shift+M[/td][td]Quick map[/td][/tr]
+[tr][td]Ctrl+Shift+T[/td][td]Mark the enemy you aim at[/td][/tr]
+[tr][td]Ctrl+Shift+L[/td][td]Change the HUD layout[/td][/tr]
+[/table]
+
+Change them under Options, Controls, Configure Addons.
+
+[img]https://raw.githubusercontent.com/ColonelAxe/Lodestar/dev/docs/workshop/banners/4-mission-makers.jpg[/img]
+
+[list]
+[*]Eden: place the Command post module and sync it to a laptop and screens.
+[*]Zeus: set up a command post or a camera during the mission.
+[*]Hacking, timers, orders, alarms and more with three modules, without scripting.
+[/list]
+
+[url=https://github.com/ColonelAxe/Lodestar/blob/dev/MISSIONS.md]Read the mission maker guide[/url]
+
+[img]https://raw.githubusercontent.com/ColonelAxe/Lodestar/dev/docs/workshop/banners/5-requirements.jpg[/img]
+
+[b]Required:[/b] CBA_A3.
+[b]Optional:[/b] OPTRE, ACE, and TFAR or ACRE.
+Everyone on the server needs Lodestar. The server key is in the mod's keys folder.
+
+[img]https://raw.githubusercontent.com/ColonelAxe/Lodestar/dev/docs/workshop/banners/6-help.jpg[/img]
+
+[b]Found a bug?[/b] Tell us in the comments or [url=https://github.com/ColonelAxe/Lodestar/issues]on GitHub[/url]: what you did, what happened, a screenshot, the version at the top right of the home page, your mod list, and the newest .rpt file from %LOCALAPPDATA%\Arma 3.
+
+[b]Source code:[/b] [url=https://github.com/ColonelAxe/Lodestar/tree/dev]github.com/ColonelAxe/Lodestar[/url], under GPL version 2. You may change and share it under the same licence.
+
+Made by Axion Interactive. The fonts B612 and Michroma are under the SIL Open Font License. Fan-made: not affiliated with Bohemia Interactive, Microsoft, Halo Studios or OPTRE, and none of their files are included. The aircraft, armour and props in the pictures are from OPTRE, which is a separate mod.

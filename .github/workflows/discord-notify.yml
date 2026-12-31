@@ -40,19 +40,19 @@ jobs:
             ? (process.env.RELEASE_URL || `${process.env.SERVER_URL}/${process.env.REPOSITORY}/releases`)
             : `${process.env.SERVER_URL}/${process.env.REPOSITORY}/commit/${process.env.SHA}`;
           const payload = {
-            username: "SynapseOS GitHub",
+            username: "Lodestar GitHub",
             embeds: [{
               title,
               url: target,
               description: isRelease
-                ? "A SynapseOS release was published."
+                ? "A Lodestar release was published."
                 : `A commit was pushed to **${process.env.REPOSITORY}** on **${process.env.BRANCH}**.`,
               color: process.env.BRANCH === "main" || isRelease ? 2473984 : 5297631,
               fields: [
                 { name: "Actor", value: process.env.ACTOR, inline: true },
                 { name: "Commit", value: `[${process.env.SHA.slice(0, 7)}](${process.env.SERVER_URL}/${process.env.REPOSITORY}/commit/${process.env.SHA})`, inline: true }
               ],
-              footer: { text: `SynapseOS • GitHub Actions run #${process.env.RUN_NUMBER}` },
+              footer: { text: `Lodestar • GitHub Actions run #${process.env.RUN_NUMBER}` },
               timestamp: new Date().toISOString()
             }]
           };
