@@ -41,12 +41,14 @@ powershell -ExecutionPolicy Bypass -File tools\link-workshop.ps1 "ADDRESS OF THE
 
 ## Every update
 
+Versions are called 1.0.N, where N goes up by one with every build. The number is in `.hemtt/project.toml` (patch), `mod.cpp`, `addons/main/config.cpp`, `addons/main/functions/check/fn_scriptVersion.sqf`, `TESTING.md` and `changenote.txt`.
+
 Unpack and test the new build, put its source on `dev`, and run step 1 again. Then open the same item in Publisher, choose the same content folder, paste `changenote.txt`, and paste `description.txt` again if it changed.
 
 ## Before it goes public
 
 - Tested with 4 to 6 players on a server, with someone joining late.
 - `dev` merged into `main`, and the two links to `dev` in the description changed to `main`.
-- "[BETA]" out of the title, and the test version lines out of the description.
+- "[BETA]" out of the title, and the beta version lines out of the description.
 - Decide on "UNITED NATIONS SPACE COMMAND" in the start-up (`addons/main/functions/boot/fn_bootThemes.sqf`). It is a name from Halo, owned by Microsoft. The same goes for the Star Wars names in that file, owned by Lucasfilm.
-- New picture of the 3D table: in the current one the title on the back screen is cut off, which build 33 should fix.
+- New picture of the 3D table: in the current one the title on the back screen is cut off, which version 1.0.33 should fix.

@@ -1,6 +1,6 @@
-# Lodestar 1.0, test 36
+# Lodestar, version 1.0.37
 
-Load only CBA_A3 and this test mod first. Turn off every older version (the old SynapseOS and @SynapseOS_Test): they must not run together with Lodestar.
+Load only CBA_A3 and Lodestar first. Turn off every older version (the old SynapseOS and @SynapseOS_Test): they must not run together with Lodestar.
 Turn on Picture in Picture under Options, Video, or the cameras stay dark.
 
 ## How to add it as a local mod
@@ -35,7 +35,11 @@ You start with a tablet, next to a command post, a 3D table, a drone, a patrol a
 
 Change them under Options, Controls, Configure Addons.
 
-## New in test 36: Star Wars map symbols
+## New in version 1.0.37: version numbers
+
+Builds are now called version 1.0.37, 1.0.38 and so on, no longer "test 37". The last number is the same count as before, so version 1.0.36 and test 36 are the same build. Nothing else changed.
+
+## New in version 1.0.36: Star Wars map symbols
 
 LAAT/i, LAAT/C, LAS and the Nu and Rho shuttles are redrawn after screenshots from above, and about thirty vehicles now have a symbol of their own. Put some down with Zeus and compare them with Holocom. Any that are still off: a screenshot straight from above with the nose up helps most.
 
@@ -51,28 +55,28 @@ Works with 3AS and Legion Studios, and with a unit's own mod that is built on th
 
 The .rpt has lines with "[Lodestar] vehicle" and "[Lodestar] prop". Send it if a symbol is wrong or a screen stays empty.
 
-## From test 33: OPTRE's smartboard
+## From version 1.0.33: OPTRE's smartboard
 
 The title at the top and the line at the bottom are now complete, on the loose smartboard and on the one in OPTRE's bunkers. Try Shared map, Radio nets and a split screen. The .rpt has a line "[Lodestar] ... is built with parts" for every screen: we need it if another prop cuts off the picture.
 
-## From test 32: command post screens
+## From version 1.0.32: command post screens
 
 1. Command post, Radio nets or Standby on any screen: no small map in the top left corner any more.
 2. The same on the laptop: the text at the bottom right must read "Your radios" in full. The laptop's model cuts off the right side of a picture, so everything now stays in the part you can see.
 
-## New in test 31: the wrist terminal sits on the wrist
+## New in version 1.0.31: the wrist terminal sits on the wrist
 
 1. Look at yourself from outside, with the rifle lowered and while aiming. The terminal should lie on the forearm just behind the glove, in line with the arm. For the first few seconds of a mission it measures the arm: stand still.
 2. Still a little off? Options, Addon Options, Lodestar, Wrist terminal: along the arm, across it, off the arm, turn and size. Every change shows at once.
 3. The round map no longer shows the game's legend and grid numbers. Your grid is still beside it.
 
-## New in test 30: the demo is on Altis
+## New in version 1.0.30: the demo is on Altis
 
 The command post stands on the west side of the Almyra salt flat: level ground, with no buildings or trees within 250 m. Everything moved along, and the clock starts at 18:00 for softer light. The 3D table shows 2.5 km, so the hills in the north-west are on it.
 
 Look at: does anything stand in a screen or in the 3D table? Is the light good on the screens? Do the patrol, the drones, the targets, the enemies by the sensor and the flight path work as before?
 
-## New in test 29: the wrist terminal
+## New in version 1.0.29: the wrist terminal
 
 It replaces the handheld. The item keeps its class name LODESTAR_Handheld, so missions and saved loadouts keep working.
 
@@ -85,15 +89,15 @@ It replaces the handheld. The item keeps its class name LODESTAR_Handheld, so mi
 
 Look at: is it on the outside of the arm, does it sink into sleeves or armour, does it get in the way of aiming in first person?
 
-## New in test 29: Lodestar in the ACE Arsenal
+## New in version 1.0.29: Lodestar in the ACE Arsenal
 
 Only with ACE loaded. Open the ACE Arsenal, choose your uniform, vest or backpack on the left, then the Lodestar logo in the row of buttons on the right. It lists the tablet, the wrist terminal and the motion sensor. They are no longer under Misc. Items.
 
-## New in test 29: the full start-up is back
+## New in version 1.0.29: the full start-up is back
 
 The first time you open the device in a mission: logo, checks and your identity, about 5 seconds, now with the Lodestar logo where the UNSC logo was. The command post does the same when you come within 25 metres. Space, Enter or Skip ends it. Settings, Map and flight, Restart Lodestar plays it again. Length, identity screen and sounds: Addon Options, Lodestar, Start-up sequence.
 
-## New in test 28: pages like a tablet app
+## New in version 1.0.28: pages like a tablet app
 
 Start the demo again from Scenarios. Don't use Resume or a saved game.
 
@@ -102,7 +106,7 @@ Start the demo again from Scenarios. Don't use Resume or a saved game.
 
 Look at: does anything pass the edge of the screen? Is any text cut off? Is the logo sharp?
 
-## New in test 28: hologram calls to any player
+## New in version 1.0.28: hologram calls to any player
 
 1. With two players: Comms, pick the other player's name, Hologram call. It rings for them; Alt+K or the action menu answers.
 2. Each of you now sees the other as a hologram, standing next to you, that turns and steps along. Walk on and stop: it comes along.
@@ -113,7 +117,7 @@ Look at: does anything pass the edge of the screen? Is any text cut off? Is the 
 Always start a mission again after an update. A saved game (Resume, Continue) keeps the old scripts. Lodestar now warns you when that happens, or when two copies are loaded, and the demo no longer makes saved games.
 Look at: is the whole figure blue, does it stand still and natural, does it face you?
 
-## New in test 27: realistic equipment
+## New in version 1.0.27: realistic equipment
 
 The look only. Nothing works differently, except that the keys on the casing are real.
 
@@ -123,7 +127,7 @@ The look only. Nothing works differently, except that the keys on the casing are
 
 Look at: is anything black, inside out, too shiny or too dull? Do the surfaces look right in full sun and at night? Does any text run out of its button?
 
-## New in test 26: fly drones and use their guns
+## New in version 1.0.26: fly drones and use their guns
 
 1. Home, Drones. The demo has three: Wisp 3 (high in the air, missiles), Wisp 4 (armed ground drone east of the command post) and Wisp 5 (small quadcopter, camera only).
 2. Pick Wisp 4, press Use its guns. You look through its sight: aim with the mouse, shoot with your normal keys. Three targets stand about 55 m in front of it.
@@ -136,11 +140,11 @@ Your own body stays where it is and can be shot; the strip at the bottom warns y
 Setting: Take control of drones (nobody, group leaders, everyone with a device).
 Look at: does the view change, do the guns fire, do you always get your own body back?
 
-## New in test 25: where the recorder goes
+## New in version 1.0.25: where the recorder goes
 
 Take a recorder from the body: a notice and the visor name the nearest command post, how far it is and the grid. Once it is read, the notice says where to play it.
 
-## New in test 24: the mission maker kit
+## New in version 1.0.24: the mission maker kit
 
 1. Demo: a data terminal stands about 13 m south-east of the command post. Walk up and hold the action "Hack the enemy terminal" for six seconds.
 2. You get a notice, a marker "Enemy depot" on Holocom and a timer "Reinforcements" of one minute.
@@ -150,7 +154,7 @@ Take a recorder from the body: a notice and the visor name the nearest command p
 MISSIONS.md lists every start and everything that can happen, with an example.
 Look at: is the action easy to find, are the modules clear without reading the guide?
 
-## New in test 23: a campaign that remembers
+## New in version 1.0.23: a campaign that remembers
 
 1. Home, Campaign: give it a name and press Start campaign. (Home now has 15 tiles; Quick map and HUD layout are new there. Command post is called Posts.)
 2. Places: pick a town and press Enemy. A red ring shows it on Holocom and on the holo table.
@@ -162,7 +166,7 @@ Look at: is the action easy to find, are the modules clear without reading the g
 It is kept in the Arma profile of whoever hosts, or of the dedicated server. Leave this mission out undoes everything of the current mission. End this campaign stops it; it can be continued later.
 Mission makers: `[west, "Hill 12", [2300, 2300], 100, "ENEMY"] call LODESTAR_fnc_warZone` on the server. States: OURS, CONTESTED, ENEMY or "" to remove.
 
-## New in test 22: the black box
+## New in version 1.0.22: the black box
 
 1. Start the demo and wait about two minutes. A soldier of Raven 1-4 watches the two enemies, walks back and falls about 40 m south-west of the command post. An orange diamond on Holocom shows where.
 2. Walk to the body and choose Take the recorder. If the body is gone, an orange box lies there.
@@ -173,7 +177,7 @@ Mission makers: `[west, "Hill 12", [2300, 2300], 100, "ENEMY"] call LODESTAR_fnc
 Settings: Black box recorders (off, players, players and AI), length (1 to 5 minutes), recorders on the map.
 Look at: does the action appear on the body, does the orange box look right, is the route easy to follow on your table?
 
-## New in test 21: squads from the 3D table
+## New in version 1.0.21: squads from the 3D table
 
 1. In the demo, stand at the holo table and look at Raven 1-3 on it. A gold ring appears around it.
 2. Press Ctrl+Shift+G, or choose Command Raven 1-3 in the action menu.
@@ -184,7 +188,7 @@ Look at: does the action appear on the body, does the orange box look right, is 
 Setting: Command squads from the 3D table (nobody, group leaders, everyone at the command post).
 Look at: is the ring where you look, and is pointing easy enough on a small table?
 
-## New in test 20: hologram calls
+## New in version 1.0.20: hologram calls
 
 1. Alone: start the demo and stay near the holo table. After one minute the leader of Raven 1-3 calls. It rings; press Alt+K, or use the action Answer hologram call on the laptop or table.
 2. A blue figure builds up beside the holo table. It turns, kneels and walks in place like the real leader. Raven calls again every five minutes.
@@ -203,14 +207,14 @@ Mission makers: `[unit, 0] call LODESTAR_fnc_startCall` on the server lets any u
 
 ## Chat, Back, callsign and radio
 
-1. Home shows the version at the top right. It must say test.36.
+1. Home shows the version at the top right. It must say Version 1.0.37.
 2. Comms: type a line and press Send. It must appear on the right. If something is refused, a hint says why.
 3. Holocom: draw a line and place a marker, close the device, open the normal map (M). Both must be there.
 4. Back, top left, returns to the page you came from. The chat you were reading and the map position are kept.
 5. Settings, Callsign and keys: set your callsign and, as leader, the group's.
 6. With TFAR or ACRE: your channels show beside the tracker, on the Radio page, and on a command post screen when you choose Radio nets. On that screen everyone sees their own radios.
 
-## New in test 19: six features
+## New in version 1.0.19: six features
 
 1. **Threat level.** Open command post, the row at the top: Normal, Raised, High, Critical. Tablets, visors and the big screens of your side change colour. A camera that fills a whole screen covers the edge.
 2. **Timers.** Home, Timers. Type or press a name, choose everyone or your group, press a time. Group leaders and people at the command post can start one. It counts on the visor and the big screens too.
@@ -221,7 +225,7 @@ Mission makers: `[unit, 0] call LODESTAR_fnc_startCall` on the server lets any u
 
 For missions, on the server: `[west, 2] call LODESTAR_fnc_setThreat;` sets the threat level (0 to 3).
 
-## From test 16: Zeus, the tablet as an object, and photos
+## From version 1.0.16: Zeus, the tablet as an object, and photos
 
 1. Tablet: open it, All apps, Put down. It stands where you look: on a table, a crate or the ground. Check that it stands upright, isn't see-through and its screen faces you. Others walk up, scroll, Use Lodestar Tablet. Pick up puts it back in the bag. In Eden and Zeus it is under Things.
 2. Zeus: in the demo press Y. Modules, Lodestar, Command post: a window opens. New equipment sets up a table, laptop, screens and a 3D table. What stands here uses the props within 10 metres. Place the module again beside a command post to rename or remove it.
@@ -229,7 +233,7 @@ For missions, on the server: `[west, 2] call LODESTAR_fnc_setThreat;` sets the t
 4. Photo: Ctrl+Shift+P. Then Photos: add a line and send it, or send it as a contact report. Reports has See the photo. A command post screen can show it too: it is in the list after the cameras.
 5. A photo is the view from where it was taken, with the names of what stood there. The game can't send real pictures between players, so things that moved since are not where the names are. It needs Picture in Picture in the video options.
 
-## From test 15: a quiet HUD that works beside OPTRE's VISR
+## From version 1.0.15: a quiet HUD that works beside OPTRE's VISR
 
 1. New standard: only the small map, radio channels, messages and the way to your order. Arma's own weapon panel stays. Flying keeps speed, height, compass and the cockpit map.
 2. With OPTRE's VISR on, the small map goes too, and the rest stands clear of the VISR. Settings, OPTRE's VISR says whether Lodestar sees it. If it says Not seen while the VISR is on, set the switch to In use, and send the .rpt file: it has lines with "[Lodestar] VISR".
@@ -237,14 +241,14 @@ For missions, on the server: `[west, 2] call LODESTAR_fnc_setThreat;` sets the t
 4. Style button there: thin lines (new, standard) or the earlier panels.
 5. Ctrl+K hides everything of Lodestar in your view: HUD, cockpit map, notices and floating names. Orders and messages stay on the device.
 
-## From test 14: fixes from the Pelican screenshots
+## From version 1.0.14: fixes from the Pelican screenshots
 
 1. The round maps are round: the middle of the map no longer lies over the ring.
 2. Your own crew no longer clutters the arrow in the middle of the map. Other vehicles show as one mark.
 3. Speed, height and compass stay hidden in aircraft with a display of their own, such as OPTRE's Pelican. Show them again: Ctrl+Shift+L while flying it, click the part, Show.
 4. HUD layout: names stand beside the boxes, so they cover nothing. The squad list moves aside for Arma's radar panel.
 
-## From test 13: arrange the visor yourself
+## From version 1.0.13: arrange the visor yourself
 
 1. Ctrl+Shift+L, or Settings, Change the HUD layout: every part of the visor gets a box. Drag it, pull its corner or turn the mouse wheel to resize it, or hide it. Reset puts a part or the whole layout back.
 2. On foot, in a vehicle and flying each have their own layout. They are kept for every mission. All three can be changed while you stand on the ground.
@@ -252,7 +256,7 @@ For missions, on the server: `[west, 2] call LODESTAR_fnc_setThreat;` sets the t
 4. The small maps are round, on foot and in the cockpit. Check that the map has no seams and names are not cut.
 5. Flying: speed and height are plain text at the far left, the radio too. The lines in the middle are gone, so the aircraft's own display, such as OPTRE's, stays free.
 
-## From test 12: a cockpit map you can edit
+## From version 1.0.12: a cockpit map you can edit
 
 1. The cockpit screen is smaller and always a standard Arma map. 
 2. Ctrl+Shift+M opens the quick map in the corner, on foot too, and gives it the mouse. Same key, Escape or Done closes it. You can't steer while it is open, so level out first, or use auto-hover in a helicopter.
@@ -262,7 +266,7 @@ For missions, on the server: `[west, 2] call LODESTAR_fnc_setThreat;` sets the t
 6. Taking the controls of an aircraft picks up the newest flight path by itself.
 7. Place names on the dark Holocom map are now light. The game's own black ones stay under them.
 
-## From test 11: flying, and the two map looks
+## From version 1.0.11: flying, and the two map looks
 
 1. Visor: the tracker at the bottom left is now a real Arma map that follows you, north up.
 2. Holocom: Arma map / Holo map, at the top, switches the look. Units, markers and drawings stay on it. The visor's map always keeps the Arma look.
@@ -272,7 +276,7 @@ For missions, on the server: `[west, 2] call LODESTAR_fnc_setThreat;` sets the t
 6. Click on the Flight map to measure the distance and direction to a place.
 7. Driver, gunner and commander of a ground vehicle also get the cockpit screen. Passengers don't.
 
-## From test 10, not checked yet
+## From version 1.0.10, not checked yet
 
 1. Comms: press a message with a grid. Holocom opens on that spot with a gold ring.
 2. Holocom, Draw: hold the left button and draw. It is shared when you let go. Remove my last line takes it back.
@@ -283,7 +287,7 @@ For missions, on the server: `[west, 2] call LODESTAR_fnc_setThreat;` sets the t
 
 ## OPTRE screens and holograms
 
-1. Load CBA_A3, OPTRE and this test mod. In Lodestar Demo the 3D table is now OPTRE's holo table, with a Smartboard behind it.
+1. Load CBA_A3, OPTRE and Lodestar. In Lodestar Demo the 3D table is now OPTRE's holo table, with a Smartboard behind it.
 2. Vehicles stand on the table as small holograms: OPTRE's own holo models (Pelican, Falcon, Hornet, Warthog, Scorpion, Longsword and more), or the vehicle's own model in blue. Crewed vehicles only. Switch them off under Settings, Vehicle holograms.
 3. Scenarios, Lodestar Prop check: the OPTRE props that can hold a picture or terrain stand in rows, each with its class name above it.
 4. Picture on the wrong part: open that command post, pick the screen, Try another part. Holo tables: Bigger, Smaller, Higher and Lower fit the terrain to the table.

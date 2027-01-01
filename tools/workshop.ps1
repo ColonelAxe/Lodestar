@@ -9,7 +9,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $link = 'https://github.com/ColonelAxe/Lodestar'
 
 $pbo = Join-Path $Tested 'addons/lodestar_main.pbo'
-if (!(Test-Path -LiteralPath $pbo)) { throw "No Lodestar build in $Tested. Unpack the newest test zip first." }
+if (!(Test-Path -LiteralPath $pbo)) { throw "No Lodestar build in $Tested. Unpack the newest version first." }
 $mod = [IO.File]::ReadAllText((Join-Path $Tested 'mod.cpp'))
 if ($mod -notmatch 'tooltip\s*=\s*"([^"]+)"') { throw 'No version in mod.cpp.' }
 $version = $Matches[1]

@@ -2,7 +2,7 @@
 
 [b]Lodestar gives your unit a command post, a tablet, a wrist terminal and one shared map.[/b] Made for sci-fi units, and usable in any mission.
 
-[b]This is a test version.[/b] Expect bugs, and please report them. It hasn't been tested with a full server yet.
+[b]This is a beta version.[/b] Expect bugs, and please report them. It hasn't been tried with a full server yet.
 
 [img]https://raw.githubusercontent.com/ColonelAxe/Lodestar/dev/docs/workshop/banners/1-features.jpg[/img]
 

@@ -5,7 +5,7 @@
 if (!hasInterface || {is3DEN}) exitWith {};
 // Everything is looked up by name: this runs from a display, where the functions of the mission are not in reach.
 private _config = getText (configFile >> "CfgPatches" >> "lodestar_main" >> "versionStr");
-private _version = missionNamespace getVariable ["LODESTAR_fnc_scriptVersion", {"an older version"}];
+private _version = missionNamespace getVariable ["LODESTAR_fnc_scriptVersion", {""}];
 private _scripts = call _version;
 private _copies = getLoadedModsInfo select {
     private _name = toLowerANSI (_x select 0);
@@ -18,7 +18,7 @@ private _text = switch (true) do {
         format ["More than one Lodestar is loaded, so old and new parts are mixed: %1. Close Arma and untick all but the newest in the launcher.", (_copies apply {_x select 1}) joinString ", "]
     };
     case (_config != _scripts): {
-        format ["This saved game was made with %1 of Lodestar and still uses its scripts. You now have %2. Start the mission again from the beginning (Restart, not Resume or Continue).", _scripts, _config]
+        format ["This saved game was made with %1 of Lodestar and still uses its scripts. You now have version %2. Start the mission again from the beginning (Restart, not Resume or Continue).", ["version " + _scripts, "an older version"] select (_scripts == ""), _config]
     };
     default {""};
 };

@@ -387,7 +387,7 @@ def world26():
     # old and new mixed
     src = "\n".join(l for l in open(os.path.join(ROOT, "functions/check/versionCheck.sqf")).read().split("\n") if not l.startswith("//")); check = lambda m: (setattr(m, "log", []), sqf(m, src), [x[1] for x in m.log if x[0] == "spawn"])[2]
     v_ = sqf(a, "call LODESTAR_fnc_scriptVersion"); w.cfg[("cfgpatches", "lodestar_main", "versionstr")] = v_; ok(v_ in open(os.path.join(ROOT, "config.cpp")).read(), "scripts and config carry the same number"); ok(check(a) == [], f"quiet when all is well {check(a)}")
-    w.cfg[("cfgpatches", "lodestar_main", "versionstr")] = "1.0.0-test.99"; ok("saved game" in check(a)[0] and "test.99" in check(a)[0], "an old save"); f = a.ns.pop("lodestar_fnc_scriptversion"); ok("an older version" in check(a)[0], "an older one still"); a.ns["lodestar_fnc_scriptversion"] = f; w.mods = [["Lodestar", "@Lodestar_Test", 0, 0], ["CBA", "@CBA", 0, 0], ["Lodestar", "@Lodestar_Old", 0, 0]]; ok("@Lodestar_Old" in check(a)[0], "two copies")
+    w.cfg[("cfgpatches", "lodestar_main", "versionstr")] = "1.0.99"; ok("saved game" in check(a)[0] and "1.0.99" in check(a)[0], "an old save"); f = a.ns.pop("lodestar_fnc_scriptversion"); ok("an older version" in check(a)[0], "an older one still"); a.ns["lodestar_fnc_scriptversion"] = f; w.mods = [["Lodestar", "@Lodestar_Test", 0, 0], ["CBA", "@CBA", 0, 0], ["Lodestar", "@Lodestar_Old", 0, 0]]; ok("@Lodestar_Old" in check(a)[0], "two copies")
     e = [x for m in (a, b2, c3, late) for x in m.log if x[0] == "error"]; ok(not e, f"no script errors {e[:3]}")
 def world27():
     """the wrist terminal: its start page, the second key, and where it sits on the arm"""

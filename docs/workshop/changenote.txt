@@ -1,1 +1,1 @@
-Test 36: works with the Star Wars mods 3AS and Legion Studios, next to OPTRE. About thirty of their vehicles have their own symbol on the map, and each faction has its own start-up. Start your mission from the beginning, not from a save.
+Version 1.0.37: works with the Star Wars mods 3AS and Legion Studios, next to OPTRE. About thirty of their vehicles have their own symbol on the map, and each faction has its own start-up. Start your mission from the beginning, not from a save.

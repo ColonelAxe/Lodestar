@@ -70,7 +70,7 @@ if (count LODESTAR_wornSamples < SAMPLES) exitWith {
         params ["_a", "_t", "_w"];
         (_along vectorMultiply _a) vectorAdd (_top vectorMultiply _t) vectorAdd (_away vectorMultiply _w)
     };
-    // The game's points for the elbow and the hand don't lie on the middle of the arm. In test 29 the terminal hung 12 cm too far
+    // The game's points for the elbow and the hand don't lie on the middle of the arm. In version 1.0.29 the terminal hung 12 cm too far
     // to the hand, 5 cm beside the arm and 30 degrees askew. These numbers come from measuring it in a picture of the game.
     LODESTAR_wornFit = [_place vectorAdd ([-0.117, -0.05, 0.042] call _mix), [0.863, -0.21, -0.457] call _mix, _away];
     diag_log text format ["[Lodestar] Wrist terminal measured %1 on %2, fits at %3.", [_place, _along, _away], typeOf _unit, LODESTAR_wornFit];

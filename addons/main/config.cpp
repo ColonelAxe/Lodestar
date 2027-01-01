@@ -5,7 +5,7 @@ class CfgPatches {
     class lodestar_main {
         name = "Lodestar";
         author = "Axion Interactive";
-        versionStr = "1.0.0-test.36";
+        versionStr = "1.0.37";
         units[] = {"LODESTAR_ModuleCommandPost", "LODESTAR_ModuleTable", "LODESTAR_ModuleCamera", "LODESTAR_ModuleHack", "LODESTAR_ModuleWhen", "LODESTAR_ModuleThen", "LODESTAR_ZeusPost", "LODESTAR_ZeusCamera", "LODESTAR_PropTablet", "LODESTAR_PropHandheld", "LODESTAR_PropSensor", "LODESTAR_PropRecorder"};
         weapons[] = {"LODESTAR_Tablet", "LODESTAR_Handheld", "LODESTAR_Sensor"};
         requiredVersion = 2.18;
