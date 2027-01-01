@@ -27,8 +27,20 @@ isNil {
         _useful pushBack (["Land_TripodScreen_01_large_F", (_i - (_screens - 1) / 2) * 2.5, 4.5, 180] call _put);
     };
     if (_table) then {
-        if (isClass (configFile >> "CfgVehicles" >> "OPTRE_holotable_sm")) then {
-            _useful pushBack (["OPTRE_holotable_sm", 3, 1.2] call _put);
+        private _class = call LODESTAR_fnc_holoTableClass;
+        private _holo = objNull;
+        if (_class != "") then {
+            _holo = [_class, 3, 1.2] call _put;
+            (0 boundingBoxReal _holo) params ["_low", "_high"];
+            private _wide = (_high select 0) - (_low select 0);
+            if (_class != "OPTRE_holotable_sm" && {_wide > 3}) then {
+                // Too wide for this spot, it would stand in the desk: move it aside.
+                private _more = _wide / 2 - 1.5;
+                _holo setPosASL (getPosASL _holo vectorAdd [_more * cos _heading, -_more * sin _heading, 0]);
+            };
+        };
+        if (!isNull _holo) then {
+            _useful pushBack _holo;
         } else {
             private _desk = ["Land_CampingTable_F", 2.2, 1] call _put;
             (0 boundingBoxReal _desk) params ["_low", "_high"];

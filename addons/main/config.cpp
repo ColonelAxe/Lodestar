@@ -5,7 +5,7 @@ class CfgPatches {
     class lodestar_main {
         name = "Lodestar";
         author = "Axion Interactive";
-        versionStr = "1.0.0-test.33";
+        versionStr = "1.0.0-test.36";
         units[] = {"LODESTAR_ModuleCommandPost", "LODESTAR_ModuleTable", "LODESTAR_ModuleCamera", "LODESTAR_ModuleHack", "LODESTAR_ModuleWhen", "LODESTAR_ModuleThen", "LODESTAR_ZeusPost", "LODESTAR_ZeusCamera", "LODESTAR_PropTablet", "LODESTAR_PropHandheld", "LODESTAR_PropSensor", "LODESTAR_PropRecorder"};
         weapons[] = {"LODESTAR_Tablet", "LODESTAR_Handheld", "LODESTAR_Sensor"};
         requiredVersion = 2.18;
@@ -39,6 +39,8 @@ class CfgFunctions {
             class isLeader {};
             class keyText {};
             class cleanName {};
+            class universe {};
+            class modLoaded {};
             class callsign {};
             class toast {};
         };
@@ -111,6 +113,7 @@ class CfgFunctions {
             class markerIcon {};
             class markerName {};
             class vehicleShape {};
+            class starWarsShape {};
             class recordInfo {};
             class sources {};
             class takePhoto {};
@@ -145,6 +148,8 @@ class CfgFunctions {
             class createCamera {};
             class findSurfaces {};
             class isHoloTable {};
+            class holoTableClass {};
+            class showVehicles {};
             class listProps {};
             class replaceItem {};
             class canUse {};

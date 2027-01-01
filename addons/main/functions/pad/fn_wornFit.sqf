@@ -11,7 +11,11 @@ private _up = (_away vectorMultiply cos _turn) vectorDiff (_across vectorMultipl
 private _shift = (_along vectorMultiply _slide) vectorAdd (_top vectorMultiply _side) vectorAdd (_up vectorMultiply _lift);
 _object attachTo [_unit, _place vectorAdd (_shift vectorMultiply 0.01), "LeftForeArm", true];
 _object setVectorDirAndUp [_top, _up];
-// Powered armour has a thicker arm. Recognised by the name of the suit; the setting comes on top.
+// Powered armour has a thicker arm, and the plates of Star Wars armour a little. The setting comes on top.
 private _suit = toLowerANSI uniform _unit;
-private _armour = [1, 1.25] select ("spartan" in _suit || {"mjolnir" in _suit});
+private _armour = switch (true) do {
+    case ("spartan" in _suit || {"mjolnir" in _suit}): {1.25};
+    case ([uniform _unit, "CfgWeapons"] call LODESTAR_fnc_universe == "STARWARS"): {1.1};
+    default {1};
+};
 _object setObjectScale (_armour * (1 + _size / 100)); // last, because turning an object resets its size

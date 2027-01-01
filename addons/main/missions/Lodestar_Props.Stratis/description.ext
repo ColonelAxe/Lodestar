@@ -1,6 +1,6 @@
 author = "Axion Interactive";
 onLoadName = "Lodestar Prop check";
-onLoadMission = "Lines up the screens, consoles and holo tables of OPTRE to see which ones work.";
+onLoadMission = "Lines up the screens, consoles and holo tables of OPTRE, 3AS and Legion Studios to see which ones work.";
 enableDebugConsole = 1;
 respawn = 3;
 respawnDelay = 5;

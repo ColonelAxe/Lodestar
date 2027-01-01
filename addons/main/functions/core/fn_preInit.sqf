@@ -30,7 +30,8 @@ private _starting = ["Lodestar", "Start-up sequence"];
 ["LODESTAR_bootSkipOn", "CHECKBOX", ["Can be skipped", "With Space, Enter or the Skip button."], _starting, true] call CBA_fnc_addSetting;
 ["LODESTAR_bootRespawn", "CHECKBOX", ["Again after a respawn", "A new body gets a device that still has to start."], _starting, false] call CBA_fnc_addSetting;
 ["LODESTAR_bootPosts", "CHECKBOX", ["Command posts start up too", "Their panel, and their screens when you first come near."], _starting, true] call CBA_fnc_addSetting;
-["LODESTAR_bootLook", "LIST", ["Look", "The colours and texts."], _starting, [_looks apply {_x get "id"}, _looks apply {_x get "label"}, 0]] call CBA_fnc_addSetting;
+["LODESTAR_bootLook", "LIST", ["Look", "The colours and texts. Automatic: Star Wars when 3AS or Legion Studios is loaded, also beside OPTRE. Otherwise UNSC."], _starting, [["AUTO"] + (_looks apply {_x get "id"}), ["Automatic"] + (_looks apply {_x get "label"}), 0]] call CBA_fnc_addSetting;
+["LODESTAR_bootName", "EDITBOX", ["Name of your unit", "Shows at the top of the start-up instead of the army, for example 501st Legion. Empty: the name that belongs to the look."], _starting, ""] call CBA_fnc_addSetting;
 
 if (!hasInterface) exitWith {};
 

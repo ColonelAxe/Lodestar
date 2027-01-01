@@ -96,6 +96,8 @@ private _piles = [];
     _spots pushBack ([_place, [-1e6, -1e6, 0]] select (_on >= 0 || {isNull _vehicle}));
     _piles pushBack ([0, -1] select (_on >= 0));
 } forEach _tracks;
+// The Star Wars pictures have more in them: a bit larger, and a lighter ink so the lines show.
+private _pale = [_friend, [0.32, 0.53, 0.74, 1]] select _light;
 private _shapes = !_tracker && {["shapes"] call LODESTAR_fnc_pref};
 {
     _x params ["_name", "_group", "_vehicle", "_symbol", "", "", "", "_shape"];
@@ -109,7 +111,9 @@ private _shapes = !_tracker && {["shapes"] call LODESTAR_fnc_pref};
         if (_shapes && {_shape != ""}) then {
             private _own = _showMe && {_vehicle == objectParent player};
             if (_own) then {_arrow = false};
-            _map drawIcon [format ["\x\lodestar\addons\main\ui\veh_%1_ca.paa", _shape], [_friend, _gold] select _own, _position, _size * 1.3, _size * 1.3, getDirVisual _vehicle, _name, [0, _shadow] select _own, 0.052, FONT_TEXT, "right"];
+            private _wars = _shape select [0, 3] == "sw_";
+            private _big = _size * ([1.3, 1.65] select _wars);
+            _map drawIcon [format ["\x\lodestar\addons\main\ui\veh_%1_ca.paa", _shape], [[_friend, _pale] select _wars, _gold] select _own, _position, _big, _big, getDirVisual _vehicle, _name, [0, _shadow] select _own, 0.052, FONT_TEXT, "right"];
         } else {
             _map drawIcon [format ["\x\lodestar\addons\main\ui\friend_%1_ca.paa", _symbol], [1,1,1,1], _position, _size, _size, 0, _name, _shadow, 0.052, FONT_TEXT, "right"];
         };
@@ -120,7 +124,9 @@ if (_shapes) then {
     {
         _x params ["_vehicle", "_shape"];
         if (!isNull _vehicle && {private _place = getPosVisual _vehicle; _spots findIf {_x distance2D _place < _near} < 0}) then {
-            _map drawIcon [format ["\x\lodestar\addons\main\ui\veh_%1_ca.paa", _shape], _friend, getPosVisual _vehicle, _size * 1.1, _size * 1.1, getDirVisual _vehicle];
+            private _wars = _shape select [0, 3] == "sw_";
+            private _big = _size * ([1.1, 1.45] select _wars);
+            _map drawIcon [format ["\x\lodestar\addons\main\ui\veh_%1_ca.paa", _shape], [_friend, _pale] select _wars, getPosVisual _vehicle, _big, _big, getDirVisual _vehicle];
         };
     } forEach LODESTAR_vehicles;
 };

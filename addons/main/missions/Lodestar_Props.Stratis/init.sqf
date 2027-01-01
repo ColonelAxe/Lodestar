@@ -1,12 +1,12 @@
 // No saved games here: a save keeps the scripts of the version it was made with, also after an update.
 enableSaving [false, false];
-// Lines up every OPTRE prop that may hold a picture and puts Lodestar on it. The class name floats above each one.
+// Lines up every prop of OPTRE, 3AS and Legion Studios that may hold a picture and puts Lodestar on it. The class name floats above each one.
 if (hasInterface) then {
     [] spawn {
         waitUntil {!isNull player && {time > 0}};
         player addItem "LODESTAR_Tablet";
-        if (!isClass (configFile >> "CfgPatches" >> "OPTRE_Core")) then {
-            systemChat "Lodestar: OPTRE_Core was not found. Load OPTRE to see its props here.";
+        if !(["HALO"] call LODESTAR_fnc_modLoaded || {["STARWARS"] call LODESTAR_fnc_modLoaded}) then {
+            systemChat "Lodestar: load OPTRE, 3AS or Legion Studios to see their props here.";
         };
         addMissionEventHandler ["Draw3D", {
             {
@@ -21,7 +21,10 @@ if (hasInterface) then {
 if (!isServer) exitWith {};
 
 private _origin = [1870, 5512, 0];
-private _classes = ["OPTRE_"] call LODESTAR_fnc_listProps;
+private _classes = [];
+// Star Wars first: there is room for 84, and its units usually load OPTRE too.
+if (["STARWARS"] call LODESTAR_fnc_modLoaded) then {_classes append (["STARWARS"] call LODESTAR_fnc_listProps)};
+if (["HALO"] call LODESTAR_fnc_modLoaded) then {_classes append (["OPTRE_"] call LODESTAR_fnc_listProps)};
 demo_props = [];
 // Rows of 12, spaced by the real size of each prop. Physics stays off, so nothing is pushed around.
 isNil {
@@ -57,24 +60,8 @@ for "_row" from 0 to 7 do {
     if (_props isNotEqualTo []) then {[format ["Row %1", _row + 1], sideUnknown, _props] call LODESTAR_fnc_createPost};
 };
 if (demo_props isEqualTo []) then {
-    [{systemChat "Lodestar: no OPTRE props with a screen were found."}, [], 3] call CBA_fnc_waitAndExecute;
+    [{systemChat "Lodestar: no props with a screen were found."}, [], 3] call CBA_fnc_waitAndExecute;
 };
 
-// With OPTRE loaded: one of each of its best-known vehicles, to see their symbols on the map.
-if (isClass (configFile >> "CfgPatches" >> "OPTRE_Core")) then {
-    private _classes = "getNumber (_x >> 'scope') == 2 && {getNumber (_x >> 'side') == 1} && {(toLowerANSI configName _x) select [0, 6] == 'optre_'}" configClasses (configFile >> "CfgVehicles");
-    {
-        _x params ["_words", "_name"];
-        private _index = _classes findIf {
-            private _text = toLowerANSI (configName _x + " " + getText (_x >> "displayName"));
-            configName _x isKindOf "AllVehicles" && {!(configName _x isKindOf "Man")} && {!(configName _x isKindOf "StaticWeapon")} && {_words findIf {_x in _text} >= 0}
-        };
-        if (_index >= 0) then {
-            private _vehicle = createVehicle [configName (_classes select _index), _origin vectorAdd [-120 - _forEachIndex * 35, -40, 0], [], 20, "NONE"];
-            createVehicleCrew _vehicle;
-            private _group = createGroup [west, true];
-            crew _vehicle joinSilent _group;
-            _group setGroupIdGlobal [_name];
-        };
-    } forEach [[["pelican"], "Kestrel 1"], [["falcon"], "Kestrel 2"], [["hornet"], "Kestrel 3"], [["warthog", "m12 "], "Anvil 3"], [["scorpion", "m808"], "Anvil 4"], [["mongoose", "m274"], "Anvil 5"], [["longsword"], "Kestrel 4"]];
-};
+// With OPTRE, 3AS or Legion Studios loaded: one of each of their best-known vehicles, to see their symbols on the map.
+[_origin vectorAdd [-120, -40, 0], -35] call LODESTAR_fnc_showVehicles;

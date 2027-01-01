@@ -8,8 +8,9 @@ if (!isNil "_known") exitWith {_known};
 
 private _text = toLowerANSI (_class + " " + getText (configOf _vehicle >> "displayName"));
 private _halo = "optre" in _text;
-private _shape = "";
-{
+private _wars = [_class] call LODESTAR_fnc_universe == "STARWARS";
+private _shape = if (_wars) then {[_class] call LODESTAR_fnc_starWarsShape} else {""};
+if (!_wars) then {{
     _x params ["_words", "_kinds", "_picture"];
     // The kind keeps a Falcon jet or a Warthog aircraft from other mods apart.
     if (_words findIf {_x in _text} >= 0 && {_halo || {_kinds findIf {_vehicle isKindOf _x} >= 0}}) exitWith {_shape = _picture};
@@ -25,7 +26,7 @@ private _shape = "";
     [["phantom", "spirit"], ["Helicopter"], "lander"],
     [["ghost", "chopper", "spectre", "revenant"], ["Car", "Tank"], "skimmer"],
     [["wraith", "locust"], ["Tank", "Car"], "hovertank"]
-];
+]};
 if (_shape == "") then {
     _shape = switch (true) do {
         case (unitIsUAV _vehicle): {"drone"};

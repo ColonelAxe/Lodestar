@@ -104,6 +104,10 @@ veh("car", [[(64, 14), (80, 18), (86, 32), (86, 104), (80, 112), (64, 114)], rec
 veh("truck", [[(64, 8), (80, 10), (82, 36), (64, 36)], rect(64, 42, 86, 118)], [[(64, 22), (78, 24)], [(64, 60), (86, 60)], [(64, 80), (86, 80)], [(64, 100), (86, 100)]])
 veh("boat", [[(64, 6), (78, 30), (84, 60), (82, 114), (64, 118)]], [[(64, 48), (76, 52), (76, 78), (64, 78)], [(64, 96), (80, 96)]])
 
+# Star Wars mods: see star_wars.py
+import star_wars
+for name, layers in star_wars.V.items(): star_wars.draw(layers).save(f"{OUT}/veh_sw_{name}_ca.png")
+
 # --- our own map markers (white, tinted in game) -----------------------------------------------------------------
 def mark(name, draw):
     im, d = canvas(128, 128); draw(d, lambda *p, c=False, w=9: (line(d, list(p), W, w, c))); a = im.filter(ImageFilter.MaxFilter(4*S+1)); q = np.asarray(a).copy(); q[..., :3] = (12, 14, 15)
@@ -223,7 +227,7 @@ im.resize((2048, 256), Image.LANCZOS).save(f"{OUT}/start_name_ca.png")
 
 f = ImageFont.truetype(f"{HERE}/src/B612-Bold.ttf", 42*S)
 # the big words of the start-up
-for t, n, w, anchor in (("United Nations Space Command", "owner", 1024, "mm"), ("Lodestar system", "system", 1024, "mm"), ("Lodestar system", "system_left", 1024, "lm"), ("Identity verification", "login", 1024, "lm"), ("Command post verification", "post", 1024, "lm"), ("System online", "online", 512, "rm")):
+for t, n, w, anchor in (("United Nations Space Command", "owner", 1024, "mm"), ("Grand Army of the Republic", "republic", 1024, "mm"), ("Imperial Army", "empire", 1024, "mm"), ("Rebel Alliance", "rebel", 1024, "mm"), ("Separatist Droid Army", "cis", 1024, "mm"), ("Lodestar system", "system", 1024, "mm"), ("Lodestar system", "system_left", 1024, "lm"), ("Identity verification", "login", 1024, "lm"), ("Command post verification", "post", 1024, "lm"), ("System online", "online", 512, "rm")):
     im, d = canvas(w, 64); d.text(({"l": 2, "m": w/2, "r": w-2}[anchor[0]]*S, 32*S), t.upper(), font=f, fill=W, anchor=anchor)
     if d.textlength(t.upper(), font=f) > (w-4)*S: raise SystemExit("title too wide: " + t)
     save(im, "boot_" + n + "_ca", 2*w, 128)

@@ -555,3 +555,12 @@ B["selectionposition"] = lambda m, o, k: list(o.bones.get(k.lower(), [0, 0, 0]))
 U["deletevehicle"] = lambda m, o: NIL if isnull(o) else _del(m, o)
 b("setVectorDirAndUp", r="ARRAY")(lambda m, o, v: setattr(o, "look", [list(v[0]), list(v[1])]) or setattr(o, "size", 1) or NIL); b("setObjectScale", l="OBJECT", r="SCALAR")(lambda m, o, k: setattr(o, "size", k) or setattr(o, "scale", k) or NIL)
 u("uniform", t="OBJECT")(lambda m, o: getattr(o, "suit", "U_B_CombatUniform_mcam"))
+# --- classes of other mods, only when a check fills them: w.parents = {class: what it is built on}, w.kindof = {class: {"air", ...}}, w.patches = [addon names] ---
+def par(m): return getattr(m.w, "parents", {})
+_isc2, _kin, _ccl, _ = U["isclass"], B["iskindof"], B["configclasses"], U["getnumber"]
+U["isclass"] = lambda m, c: len(c) > 1 and (c[1] in par(m) if len(c) == 2 and c[1] in par(m) else _isc2(m, c))
+u("inheritsFrom")(lambda m, c: Cfg((c[0], par(m)[c[1]].lower())) if len(c) == 2 and par(m).get(c[1]) else Cfg())
+B["iskindof"] = lambda m, o, k: k.lower() in getattr(m.w, "kindof", {}).get(o.lower(), ()) if isinstance(o, str) else _kin(m, o, k)
+B["configclasses"] = lambda m, q, c: [Cfg(c+(k,)) for k in m.w.patches] + _ccl(m, q, c) if c[-1] == "cfgpatches" and hasattr(m.w, "patches") else _ccl(m, q, c)
+u("vest", t="OBJECT")(lambda m, o: getattr(o, "vest", "")); u("headgear", t="OBJECT")(lambda m, o: getattr(o, "headgear", ""))
+u("createVehicleCrew", t="OBJECT")(lambda m, o: NIL); u("createGroup", t="ARRAY SIDE")(lambda m, a: m.w.group(a[0] if isinstance(a, list) else a, "")); b("joinSilent", l="ARRAY", r="GROUP")(lambda m, a, g: NIL); b("setGroupIdGlobal", l="GROUP", r="ARRAY")(lambda m, g, a: setattr(g, "name", a[0]) or NIL)

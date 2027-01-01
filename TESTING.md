@@ -1,4 +1,4 @@
-# Lodestar 1.0, test 33
+# Lodestar 1.0, test 36
 
 Load only CBA_A3 and this test mod first. Turn off every older version (the old SynapseOS and @SynapseOS_Test): they must not run together with Lodestar.
 Turn on Picture in Picture under Options, Video, or the cameras stay dark.
@@ -35,11 +35,27 @@ You start with a tablet, next to a command post, a 3D table, a drone, a patrol a
 
 Change them under Options, Controls, Configure Addons.
 
-## New in test 33: OPTRE's smartboard
+## New in test 36: Star Wars map symbols
+
+LAAT/i, LAAT/C, LAS and the Nu and Rho shuttles are redrawn after screenshots from above, and about thirty vehicles now have a symbol of their own. Put some down with Zeus and compare them with Holocom. Any that are still off: a screenshot straight from above with the nose up helps most.
+
+## From tests 34 and 35: Star Wars mods
+
+Works with 3AS and Legion Studios, and with a unit's own mod that is built on them. Lodestar switches to Star Wars by itself when it finds one of them, also with OPTRE loaded. With OPTRE alone everything stays UNSC. Load CBA_A3, OPTRE, 3AS with the mods it asks for and/or Legion Studios Core, start Lodestar Demo fresh and check:
+
+1. Vehicles of those mods stand in rows south-east of the command post. In Holocom each has a symbol of its own: gunship, walkers, speeder bike, hover tank, fighters, shuttle and more. A vehicle Lodestar doesn't know gets the normal symbol for its kind.
+2. The start-up shows a Star Wars army. Which one goes by your uniform: Empire, Rebels, Separatists, and Republic for everything else. Choose one yourself, or fill in the name of your unit, under Addon Options, Lodestar, Start-up sequence.
+3. The 3D table shows their vehicles as small blue holograms.
+4. If one of the mods has a holo table, the demo uses it for the 3D terrain. Otherwise OPTRE's, and without OPTRE two camping tables.
+5. Scenarios, Lodestar Prop check: their screens, consoles and holo tables stand in rows with their class names.
+
+The .rpt has lines with "[Lodestar] vehicle" and "[Lodestar] prop". Send it if a symbol is wrong or a screen stays empty.
+
+## From test 33: OPTRE's smartboard
 
 The title at the top and the line at the bottom are now complete, on the loose smartboard and on the one in OPTRE's bunkers. Try Shared map, Radio nets and a split screen. The .rpt has a line "[Lodestar] ... is built with parts" for every screen: we need it if another prop cuts off the picture.
 
-## New in test 32: command post screens
+## From test 32: command post screens
 
 1. Command post, Radio nets or Standby on any screen: no small map in the top left corner any more.
 2. The same on the laptop: the text at the bottom right must read "Your radios" in full. The laptop's model cuts off the right side of a picture, so everything now stays in the part you can see.
@@ -187,7 +203,7 @@ Mission makers: `[unit, 0] call LODESTAR_fnc_startCall` on the server lets any u
 
 ## Chat, Back, callsign and radio
 
-1. Home shows the version at the top right. It must say test.33.
+1. Home shows the version at the top right. It must say test.36.
 2. Comms: type a line and press Send. It must appear on the right. If something is refused, a hint says why.
 3. Holocom: draw a line and place a marker, close the device, open the normal map (M). Both must be there.
 4. Back, top left, returns to the page you came from. The chat you were reading and the map position are kept.

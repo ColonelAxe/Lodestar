@@ -70,6 +70,8 @@ All names, texts and colours are in `fn_bootThemes.sqf`. Change them there, or c
 - Sounds: add a class to `CfgSounds` in `config.cpp` and name it in `sounds`: start, online, access granted. `""` is silence.
 - Timing: the numbers in `_cues` in `fn_bootStart.sqf`.
 
+Looks in the list: UNSC Marines, and four for Star Wars: Republic, Empire, Rebels, Separatists. Automatic, the normal choice, is Star Wars as soon as 3AS or Legion Studios is loaded, also beside OPTRE, and UNSC otherwise. Which Star Wars army goes by the player's uniform, vest, helmet and unit; Republic when they say nothing. "Name of your unit" in the same settings replaces the army's name; a server can fix it for everyone. `words` in a look changes lines of the checks.
+
 Players choose under Options, Addon Options, Lodestar, Start-up sequence: on or off, length, identity screen, scanning line, sounds, skipping, again after a respawn, command posts too, and the look. A server can fix any of them.
 
 ## 7. Test list

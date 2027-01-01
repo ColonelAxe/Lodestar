@@ -46,12 +46,14 @@ private _laptop = ["Land_Laptop_unfolded_F", [-2.5, 0, 0], 0, 0.82] call _put;
 ["LODESTAR_PropTablet", [-3.1, -0.05, 0], 0, 0.82] call _put;
 private _left = ["Land_TripodScreen_01_large_F", [-1, 4, 0], 180] call _put;
 private _right = ["Land_TripodScreen_01_large_F", [1.5, 4, 0], 180] call _put;
-if (isClass (configFile >> "CfgVehicles" >> "OPTRE_holotable_sm")) then {
-    // OPTRE's holo table gets the 3D terrain by itself.
-    private _table = ["OPTRE_holotable_sm", [4, 0, 0], 0] call _put;
+private _holo = call LODESTAR_fnc_holoTableClass;
+if (_holo != "") then {
+    // The holo table of OPTRE or a Star Wars mod gets the 3D terrain by itself.
+    private _table = [_holo, [4, 0, 0], 0] call _put;
     _table setVariable ["LODESTAR_tableMetres", 2500];
-    private _board = ["OPTRE_Smartboard_F", [5, 4.5, 0], 180] call _put;
-    ["Firebase Tern", west, [_laptop, _left, _right, _table, _board]] call LODESTAR_fnc_createPost;
+    private _props = [_laptop, _left, _right, _table];
+    if (isClass (configFile >> "CfgVehicles" >> "OPTRE_Smartboard_F")) then {_props pushBack (["OPTRE_Smartboard_F", [5, 4.5, 0], 180] call _put)};
+    ["Firebase Tern", west, _props] call LODESTAR_fnc_createPost;
 } else {
     private _table = ["Land_CampingTable_F", [3.5, 0, 0], 0] call _put;
     // Two tables side by side, so the square of terrain fits on top.
@@ -172,21 +174,5 @@ if (hasInterface) then {
     };
 };
 
-// With OPTRE loaded: one of each of its best-known vehicles, to see their symbols on the map.
-if (isClass (configFile >> "CfgPatches" >> "OPTRE_Core")) then {
-    private _classes = "getNumber (_x >> 'scope') == 2 && {getNumber (_x >> 'side') == 1} && {(toLowerANSI configName _x) select [0, 6] == 'optre_'}" configClasses (configFile >> "CfgVehicles");
-    {
-        _x params ["_words", "_name"];
-        private _index = _classes findIf {
-            private _text = toLowerANSI (configName _x + " " + getText (_x >> "displayName"));
-            configName _x isKindOf "AllVehicles" && {!(configName _x isKindOf "Man")} && {!(configName _x isKindOf "StaticWeapon")} && {_words findIf {_x in _text} >= 0}
-        };
-        if (_index >= 0) then {
-            private _vehicle = createVehicle [configName (_classes select _index), _origin vectorAdd [60 + _forEachIndex * 60, -40, 0], [], 20, "NONE"];
-            createVehicleCrew _vehicle;
-            private _group = createGroup [west, true];
-            crew _vehicle joinSilent _group;
-            _group setGroupIdGlobal [_name];
-        };
-    } forEach [[["pelican"], "Kestrel 1"], [["falcon"], "Kestrel 2"], [["hornet"], "Kestrel 3"], [["warthog", "m12 "], "Anvil 3"], [["scorpion", "m808"], "Anvil 4"], [["mongoose", "m274"], "Anvil 5"], [["longsword"], "Kestrel 4"]];
-};
+// With OPTRE, 3AS or Legion Studios loaded: one of each of their best-known vehicles, to see their symbols on the map.
+[_origin vectorAdd [60, -40, 0], 60] call LODESTAR_fnc_showVehicles;

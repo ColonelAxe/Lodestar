@@ -14,6 +14,8 @@ _display setVariable ["LODESTAR_grid", [_x0, _y0 - _bar * _uh, _uw, _uh, _w, _h]
 private _theme = call LODESTAR_fnc_bootTheme;
 private _post = if (_key == "DEVICE") then {[]} else {LODESTAR_posts select (_data get "post")};
 private _lines = +([["POST", "DEVICE"] select (_key == "DEVICE")] call LODESTAR_fnc_bootChecks);
+private _words = _theme getOrDefault ["words", createHashMap];
+{_x set [1, _words getOrDefault [_x select 1, _x select 1]]} forEach _lines;
 
 // What happens when: [time, name, argument]
 private _cues = [[0, "POWER"], [0.2, "LOGO"], [0.4, "NAME", 0], [0.55, "NAME", 1], [0.7, "NAME", 2], [1, "CHECKS"]];

@@ -1,1 +1,1 @@
-Lodestar [Test version]
+Lodestar [BETA]

@@ -78,7 +78,7 @@ Change them under Options, Controls, Configure Addons.
 [img]https://raw.githubusercontent.com/ColonelAxe/Lodestar/dev/docs/workshop/banners/5-requirements.jpg[/img]
 
 [b]Required:[/b] CBA_A3.
-[b]Optional:[/b] OPTRE, ACE, and TFAR or ACRE.
+[b]Optional:[/b] OPTRE, 3AS or Legion Studios for Halo and Star Wars units, ACE, and TFAR or ACRE.
 Everyone on the server needs Lodestar. The server key is in the mod's keys folder.
 
 [img]https://raw.githubusercontent.com/ColonelAxe/Lodestar/dev/docs/workshop/banners/6-help.jpg[/img]
@@ -87,4 +87,4 @@ Everyone on the server needs Lodestar. The server key is in the mod's keys folde
 
 [b]Source code:[/b] [url=https://github.com/ColonelAxe/Lodestar/tree/dev]github.com/ColonelAxe/Lodestar[/url], under GPL version 2. You may change and share it under the same licence.
 
-Made by Axion Interactive. The fonts B612 and Michroma are under the SIL Open Font License. Fan-made: not affiliated with Bohemia Interactive, Microsoft, Halo Studios or OPTRE, and none of their files are included. The aircraft, armour and props in the pictures are from OPTRE, which is a separate mod.
+Made by Axion Interactive. The fonts B612 and Michroma are under the SIL Open Font License. Fan-made: not affiliated with Bohemia Interactive, Microsoft, Halo Studios, OPTRE, Lucasfilm, Disney, 3rd Army Studios or Legion Studios, and none of their files are included. The aircraft, armour and props in the pictures are from OPTRE, which is a separate mod.

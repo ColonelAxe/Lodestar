@@ -1,6 +1,6 @@
 # Putting Lodestar on the Steam Workshop
 
-Always a new item for Lodestar, never the old SynapseOS one (3841083569).
+The item: https://steamcommunity.com/sharedfiles/filedetails/?id=3867244972. Always update this one, never the old SynapseOS item (3841083569).
 
 ## 1. Make the upload folder
 
@@ -41,12 +41,12 @@ powershell -ExecutionPolicy Bypass -File tools\link-workshop.ps1 "ADDRESS OF THE
 
 ## Every update
 
-Unpack and test the new build, run step 1 again, and update the same item in Publisher with a new change note.
+Unpack and test the new build, put its source on `dev`, and run step 1 again. Then open the same item in Publisher, choose the same content folder, paste `changenote.txt`, and paste `description.txt` again if it changed.
 
 ## Before it goes public
 
 - Tested with 4 to 6 players on a server, with someone joining late.
 - `dev` merged into `main`, and the two links to `dev` in the description changed to `main`.
-- "[Test version]" out of the title, and the test version lines out of the description.
-- Decide on "UNITED NATIONS SPACE COMMAND" in the start-up (`addons/main/functions/boot/fn_bootThemes.sqf`). It is a name from Halo, owned by Microsoft.
+- "[BETA]" out of the title, and the test version lines out of the description.
+- Decide on "UNITED NATIONS SPACE COMMAND" in the start-up (`addons/main/functions/boot/fn_bootThemes.sqf`). It is a name from Halo, owned by Microsoft. The same goes for the Star Wars names in that file, owned by Lucasfilm.
 - New picture of the 3D table: in the current one the title on the back screen is cut off, which build 33 should fix.

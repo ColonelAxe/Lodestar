@@ -42,11 +42,12 @@ if (_time >= 2.85) then {
 [BOOT_SUB, !_list && {_time < 0 || {_time >= 0.6}}, _sub, _subInk call _ink] call _set;
 
 private _lines = ["POST"] call LODESTAR_fnc_bootChecks;
+private _words = _theme getOrDefault ["words", createHashMap];
 private _step = 1.75 / (count _lines max 1);
 for "_i" from 0 to 11 do {
     private _at = 1.05 + _i * _step;
     private _shown = _list && {_i < count _lines} && {_time >= _at};
-    [BOOT_LINE + _i, _shown, if (_shown) then {format ["> %1...", _lines select _i select 1]} else {""}, "ink" call _ink] call _set;
+    [BOOT_LINE + _i, _shown, if (_shown) then {private _text = _lines select _i select 1; format ["> %1...", _words getOrDefault [_text, _text]]} else {""}, "ink" call _ink] call _set;
     if (_shown && {_time >= _at + 0.65 * _step}) then {
         ([_lines select _i, _key, _post] call LODESTAR_fnc_bootState) params ["_state", "_note", "_colour"];
         [BOOT_STATE + _i, true, format ["%1  [%2]", toUpperANSI _note, _state], _colour call _ink] call _set;

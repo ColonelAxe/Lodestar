@@ -12,7 +12,7 @@ if (isNil "LODESTAR_bootLines") then {
             ["OK", ["", "after power loss"] select (_reason == "EMP")]
         }],
         ["visor", "Loading VISR interface", {
-            if (LODESTAR_visrOn) exitWith {["ONLINE", "OPTRE"]};
+            if (LODESTAR_visrOn) exitWith {["ONLINE", ["OPTRE", ""] select (["STARWARS"] call LODESTAR_fnc_modLoaded)]};
             ["OFFLINE", "OK"] select (["hud"] call LODESTAR_fnc_pref)
         }],
         ["satcom", "Establishing SATCOM uplink", {["OFFLINE", "ONLINE"] select isMultiplayer}, true],
